@@ -1,0 +1,13 @@
+{
+  "filename": "UTG-LE_Operating_Model_v3.16_RC7.html",
+  "sha256": "15d4d8c1476220a49aba6dfe58a34e178d77845f561c21aa1be6a5cce993aca0",
+  "release": {
+    "version": "3.16",
+    "stage": "RC7",
+    "label": "v3.16 (RC7)",
+    "exportFilename": "UTG-LE_Konfiguration_v3.16_RC7.json",
+    "storageNamespace": "utg-le-rc7:"
+  },
+  "scripts": 58,
+  "styles": 80
+}

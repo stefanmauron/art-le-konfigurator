@@ -1,0 +1,194 @@
+.utg-contributions-tools {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.utg-contributions-tools ul {
+  margin: 0;
+  padding-left: 18px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.utg-task-contributions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+.utg-task-contributions p {
+  margin: 4px 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.utg-task-contributions small {
+  display: block;
+}
+#utg-contribution-dialog {
+  width: min(900px, 95vw);
+  max-height: 90vh;
+  overflow: auto;
+}
+#utg-contribution-dialog fieldset {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+  padding: 16px;
+  border: 1px solid #ccd8e1;
+  min-width: 0;
+}
+#utg-contribution-dialog label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+#utg-contribution-dialog select,
+#utg-contribution-dialog textarea {
+  width: 100%;
+  box-sizing: border-box;
+}
+.utg-contribution-values {
+  padding-left: 16px;
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.utg-contribution-values li {
+  margin-bottom: 12px;
+}
+.utg-cross-contributions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 220px;
+  white-space: normal;
+}
+
+#v3rows .utg-contribution-row td[data-f] > select {
+  display: none !important;
+}
+#v3rows .utg-contribution-row td {
+  vertical-align: top;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#v3rows .utg-contribution-row ul,
+#v3rows .utg-contribution-row li {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  min-width: 0;
+  max-width: 100%;
+}
+
+#v3rows .utg-activity-action {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#v3rows .utg-activity-action > span {
+  flex: 1;
+  min-width: 0;
+}
+#v3rows button.utg-contribution-edit {
+  display: inline-flex;
+  flex: 0 0 28px;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  min-height: 28px;
+  padding: 5px;
+  margin: 0;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--muted, #526879);
+  box-shadow: none;
+}
+#v3rows button.utg-contribution-edit svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+}
+#v3rows button.utg-contribution-edit:hover {
+  color: var(--accent-dark, #244e65);
+  background: var(--soft, #f4f7f9);
+  border-color: var(--line, #dee6eb);
+}
+#v3rows button.utg-contribution-edit:focus-visible {
+  outline: 2px solid var(--accent-dark, #244e65);
+  outline-offset: 2px;
+  background: var(--soft, #f4f7f9);
+}
+
+#utg-contribution-dialog fieldset {
+  position: relative;
+}
+#utg-contribution-dialog fieldset > label {
+  grid-column: 1 / -1;
+}
+#utg-contribution-dialog fieldset > label:nth-of-type(3),
+#utg-contribution-dialog fieldset > label:nth-of-type(4) {
+  grid-column: auto;
+}
+#utg-contribution-dialog legend {
+  padding-right: 40px;
+}
+#utg-contribution-dialog button.utg-contribution-remove {
+  position: absolute;
+  right: 10px;
+  top: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  min-height: 28px;
+  padding: 5px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  box-shadow: none;
+}
+#utg-contribution-dialog button.utg-contribution-remove svg {
+  width: 16px;
+  height: 16px;
+}
+#utg-contribution-dialog button.utg-contribution-remove:hover {
+  background: var(--soft);
+  color: var(--ink);
+}
+#utg-contribution-dialog button.utg-contribution-remove:focus-visible {
+  outline: 2px solid var(--accent-dark);
+  outline-offset: 2px;
+}
+#utg-contribution-dialog .utg-contribution-add {
+  width: auto;
+  justify-self: start;
+}
+#utg-contribution-dialog .utg-contribution-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  width: 100%;
+}
+#utg-contribution-dialog .utg-contribution-not-required {
+  margin-right: auto;
+  font-size: 13px;
+}
+@media (max-width: 600px) {
+  #utg-contribution-dialog fieldset {
+    grid-template-columns: 1fr;
+  }
+}
