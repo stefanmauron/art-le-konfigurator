@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html lang="de-CH"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>ART &amp; Leistungserbringer | Operating Model · v3.16 (RC7)</title><style>
+<html lang="de-CH"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>ART &amp; Leistungserbringer | Operating Model · v3.16 (RC8)</title><style>
 :root{font-family:Arial,Helvetica,sans-serif;color:#17263d;background:#f4f6fa}*{box-sizing:border-box}body{margin:0}header{background:#142944;color:white;padding:22px 30px}header h1{margin:0;font-size:var(--text-title)}header p{margin:7px 0 0;color:#cbd8e8;font-size:var(--text-body)}.shell{max-width:1550px;margin:auto;padding:22px}.toolbar,.panel{background:white;border:1px solid #dce3ec;border-radius:12px;padding:17px;margin-bottom:16px}.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center}button,.filebtn{border:1px solid #c9d4e2;background:white;border-radius:7px;padding:10px 13px;cursor:pointer;font-weight:600;color:#19314e}button:hover,.filebtn:hover{background:#edf3fa}.primary{background:#1462ac;color:white;border-color:#1462ac}.primary:hover{background:#0e4e8b}input,select{border:1px solid #cad5e1;border-radius:6px;padding:9px;font:inherit;background:white;color:#1b2d43}input[type=text]{min-width:190px}.muted{font-size:var(--text-small);color:#607085}.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:16px}.team{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;margin:5px 0}.team.active{background:#e5f0fc;border-color:#6fa8e1}.team span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sectiontitle{font-size:var(--text-body);font-weight:bold;margin:0 0 12px}.teamtools{display:flex;gap:7px;flex-wrap:wrap}.stages{display:grid;grid-template-columns:repeat(7,minmax(95px,1fr));gap:5px;margin:12px 0 18px}.stage{border-radius:7px;padding:10px 7px;text-align:center;font-size:var(--text-small);background:#e5effc}.stage:nth-child(2){background:#dceefa}.stage:nth-child(3){background:#edf4f8}.stage:nth-child(4){background:#fff1c9}.stage:nth-child(5){background:#ffe1d1}.stage:nth-child(6){background:#ffdbe0}.stage:nth-child(7){background:#eadcff}.stage b{display:block;margin-bottom:5px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:var(--text-body)}th,td{border-bottom:1px solid #e4e9ef;padding:9px;text-align:left;vertical-align:middle}th{background:#f3f6fa;color:#344963;position:sticky;top:0}td select{width:100%;min-width:130px;font-size:var(--text-small);padding:7px}.activity{font-weight:600;min-width:210px}.phase{color:#52647a;min-width:115px}.notes{min-width:185px;width:100%;font-size:var(--text-small)}.pill{display:inline-block;background:#eff3f8;padding:4px 7px;border-radius:5px;font-size:var(--text-small)}.status{margin-left:auto;color:#476b81;font-size:var(--text-small)}.summary{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.stat{background:#f2f6fb;padding:10px 13px;border-radius:8px;font-size:var(--text-small)}.stat strong{display:block;font-size:var(--text-title);margin-bottom:3px}.hint{font-size:var(--text-small);line-height:1.55;color:#586b80}.empty{padding:45px;text-align:center;color:#62758c}.actions{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.tag{font-size:var(--text-small);color:#617389}.footer{padding:10px 0 25px;font-size:var(--text-small);color:#68798b}@media(max-width:900px){.layout{grid-template-columns:1fr}.stages{overflow-x:auto;display:flex}.stage{min-width:130px}.shell{padding:12px}}
 
 </style><style>
@@ -144,7 +144,7 @@ dialog.app-drawer .flow-criteria-editor{padding:16px;margin-bottom:20px}dialog.a
   }
 
   // bundle-entry.js
-  initialize(window, "utg-le-rc7:");
+  initialize(window, "utg-le-rc8:");
 })();
 </script>
 <script id="utg-flow-definition">
@@ -658,7 +658,7 @@ dialog.app-drawer .flow-criteria-editor{padding:16px;margin-bottom:20px}dialog.a
     const window2 = browser;
     const localStorage = app.localStorage ?? globalThis.localStorage;
     app.UTGVersion = "3.16";
-    app.UTGReleaseStage = "RC7";
+    app.UTGReleaseStage = "RC8";
     app.UTGStorageStatus = { ok: null };
     app.UTGStorage = Object.freeze({
       getStatus() {
@@ -813,6 +813,12 @@ dialog.app-drawer .flow-criteria-editor{padding:16px;margin-bottom:20px}dialog.a
         app.UTGFlowStandard.validateGovernance(b.v3.flowGovernance);
         const assigned = /* @__PURE__ */ new Set(), productIds = new Set(b.v3.products.map((p) => p.id));
         for (const team of b.v2.teams) {
+          if (team.mission !== void 0 && typeof team.mission !== "string")
+            fail("Team «" + team.name + "»: Die Mission muss ein Text sein.");
+          if (team.goals !== void 0 && (!Array.isArray(team.goals) || team.goals.some((goal) => typeof goal !== "string")))
+            fail(
+              "Team «" + team.name + "»: Die Ziele müssen als Liste von Texten vorliegen."
+            );
           if (team.assignments !== void 0 && !object(team.assignments))
             fail("Ungültige Team-Zuordnungen");
           if (team.productIds !== void 0) {
@@ -1004,7 +1010,7 @@ dialog.app-drawer .flow-criteria-editor{padding:16px;margin-bottom:20px}dialog.a
             );
           const snapshot = app.UTGStorage.bundle(), bundle = app.UTGFlowUX?.forExport(snapshot) || snapshot;
           app.UTGStorage.validateBundle(bundle);
-          const body = JSON.stringify(bundle, null, 2), name = "UTG-LE_Konfiguration_v3.16_RC7.json";
+          const body = JSON.stringify(bundle, null, 2), name = "UTG-LE_Konfiguration_v3.16_RC8.json";
           if (!downloadOnly && typeof window2.showSaveFilePicker === "function") {
             const handle = await window2.showSaveFilePicker({
               suggestedName: name,
@@ -5945,6 +5951,7 @@ dialog.app-drawer .flow-criteria-editor{padding:16px;margin-bottom:20px}dialog.a
       page.insertBefore(panel, page.firstChild);
       const css = document.createElement("style");
       css.textContent = ".crud-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.crud-entry{padding:10px 0;border-bottom:1px solid #e3e9f0}.crud-entry-head{display:flex;align-items:center;gap:7px}.crud-entry strong{flex:1;overflow-wrap:anywhere;font-size:var(--text-body)}.crud-entry button{padding:7px 9px;font-size:12px}.crud-entry button.danger{color:#a12c36;border-color:#dfb3b6}.crud-entry small{display:block;color:#65748a;margin-top:4px;overflow-wrap:anywhere}.crud-columns h3{margin:5px 0 8px}.crud-form{border:1px solid #d7e0ea;padding:14px;margin:12px 0;border-radius:9px;background:#f8fafc}.crud-form label{display:block;font-size:var(--text-body);font-weight:600;margin:10px 0 4px}.crud-form input[type=text],.crud-form input[type=url],.crud-form textarea{width:100%;box-sizing:border-box;padding:9px;border:1px solid #bccbdb;border-radius:6px;background:white}.crud-form textarea{min-height:90px;resize:vertical}.crud-check{display:flex;gap:8px;align-items:center;padding:5px 0}.crud-check input{width:auto}.crud-actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}.crud-url{color:#175a99;overflow-wrap:anywhere}@media(max-width:760px){.crud-columns{grid-template-columns:minmax(0,1fr)}}";
+      css.textContent += ".crud-team-profile{margin-top:8px}.crud-team-profile summary{cursor:pointer;width:fit-content}.crud-team-profile p,.crud-team-profile li{white-space:pre-wrap;overflow-wrap:anywhere}.crud-team-profile h4{margin:8px 0 4px}.crud-team-profile p,.crud-team-profile ol{margin:0 0 8px}.crud-team-profile ol{padding-inline-start:1.5rem}.crud-goals{border:0;padding:0;margin:12px 0;min-width:0}.crud-goals legend{font-weight:600}.app-drawer .crud-goals label{margin:8px 0 4px}.crud-goals textarea{min-height:0}.crud-goal-actions{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 10px}";
       document.head.appendChild(css);
       function assigned(t, v3) {
         return Array.isArray(t.productIds) ? t.productIds : v3.products.filter((p) => Object.hasOwn(v3.configs || {}, t.id + "::" + p.id)).map((p) => p.id);
@@ -5953,6 +5960,91 @@ dialog.app-drawer .flow-criteria-editor{padding:16px;margin-bottom:20px}dialog.a
         return (v2.teams || []).find(
           (t) => t.id !== exclude && assigned(t, v3).includes(pid)
         );
+      }
+      function teamProfile(team) {
+        const goals = (team.goals ?? []).filter((goal) => goal.trim());
+        if (!team.mission?.trim() && !goals.length) return null;
+        const details = document.createElement("details");
+        details.className = "crud-team-profile";
+        const summary = document.createElement("summary");
+        summary.textContent = "Mission und Ziele";
+        summary.setAttribute("aria-label", "Mission und Ziele – " + team.name);
+        details.append(summary);
+        if (team.mission?.trim()) {
+          const title = document.createElement("h4");
+          title.textContent = "Mission";
+          const mission = document.createElement("p");
+          mission.textContent = team.mission;
+          details.append(title, mission);
+        }
+        if (goals.length) {
+          const title = document.createElement("h4");
+          title.textContent = "Ziele";
+          const list = document.createElement("ol");
+          for (const goal of goals) {
+            const item = document.createElement("li");
+            item.textContent = goal;
+            list.append(item);
+          }
+          details.append(title, list);
+        }
+        return details;
+      }
+      function initializeGoals(form2, goals) {
+        const list = form2.querySelector("#crud-goal-list"), add = form2.querySelector("#crud-add-goal");
+        const originalTexts = /* @__PURE__ */ new WeakMap();
+        let nextId = 0;
+        function updatePositions() {
+          [...list.children].forEach((row, index) => {
+            const label = "Ziel " + (index + 1);
+            row.querySelector("label").textContent = label;
+            const [up, down, remove] = row.querySelectorAll("button");
+            up.disabled = index === 0;
+            down.disabled = index === list.children.length - 1;
+            up.setAttribute("aria-label", label + " nach oben verschieben");
+            down.setAttribute("aria-label", label + " nach unten verschieben");
+            remove.setAttribute("aria-label", label + " entfernen");
+          });
+        }
+        function appendGoal(value) {
+          const row = document.createElement("div");
+          row.innerHTML = '<label></label><textarea rows="2"></textarea><div class="crud-goal-actions"><button type="button">Nach oben</button><button type="button">Nach unten</button><button type="button">Entfernen</button></div>';
+          const field = row.querySelector("textarea");
+          field.id = "crud-goal-" + ++nextId;
+          field.value = value;
+          originalTexts.set(field, { text: value, displayed: field.value });
+          row.querySelector("label").htmlFor = field.id;
+          const [up, down, remove] = row.querySelectorAll("button");
+          up.onclick = () => {
+            row.previousElementSibling.before(row);
+            updatePositions();
+            (up.disabled ? down : up).focus();
+          };
+          down.onclick = () => {
+            row.before(row.nextElementSibling);
+            updatePositions();
+            (down.disabled ? up : down).focus();
+          };
+          remove.onclick = () => {
+            const neighbor = row.nextElementSibling ?? row.previousElementSibling;
+            row.remove();
+            updatePositions();
+            (neighbor?.querySelector("textarea") ?? add).focus();
+          };
+          list.append(row);
+          return field;
+        }
+        for (const goal of goals) appendGoal(goal);
+        updatePositions();
+        add.onclick = () => {
+          const field = appendGoal("");
+          updatePositions();
+          field.focus();
+        };
+        return () => [...list.querySelectorAll("textarea")].map((field) => {
+          const { text, displayed } = originalTexts.get(field);
+          return field.value === displayed ? text : field.value;
+        });
       }
       function draw() {
         const v2 = read(V2) || { teams: [] }, v3 = read(V3) || { products: [], configs: {} };
@@ -6009,6 +6101,8 @@ dialog.app-drawer .flow-criteria-editor{padding:16px;margin-bottom:20px}dialog.a
               }
             }
             row.appendChild(info);
+            const profile = type === "team" ? teamProfile(item) : null;
+            if (profile) row.append(profile);
             el.appendChild(row);
           });
         }
@@ -6022,14 +6116,17 @@ dialog.app-drawer .flow-criteria-editor{padding:16px;margin-bottom:20px}dialog.a
           services: [],
           policies: []
         };
-        const isTeam = type === "team", items = isTeam ? v2.teams : v3.products, item = id ? items.find((x) => x.id === id) : null;
+        const isTeam = type === "team", items = isTeam ? v2.teams : v3.products, itemAtOpen = id ? items.find((x) => x.id === id) : null;
         const form2 = document.createElement("form");
         form2.id = "crud-edit-form";
         form2.className = "crud-form";
-        form2.innerHTML = "<h3>" + (item ? "Bearbeiten" : "Erstellen") + ": " + (isTeam ? "Team" : "Produkt") + '</h3><label for="crud-name">Name</label><input id="crud-name" type="text" required maxlength="160" value="' + esc(item?.name || "") + '">' + (isTeam ? '<label>Produkte dieses Teams</label><div id="crud-memberships"></div>' : '<label for="crud-description">Produktbeschreibung</label><textarea id="crud-description" placeholder="Was ist das Produkt?">' + esc(item?.description || "") + '</textarea><label for="crud-wiki">Wiki-Link (URL)</label><input id="crud-wiki" type="url" placeholder="https://..." value="' + esc(item?.wikiUrl || "") + '">') + '<div class="crud-actions"><button class="primary" type="submit">Übernehmen</button><button type="button" id="crud-cancel">Abbrechen</button></div>';
+        form2.innerHTML = "<h3>" + (itemAtOpen ? "Bearbeiten" : "Erstellen") + ": " + (isTeam ? "Team" : "Produkt") + '</h3><label for="crud-name">Name</label><input id="crud-name" type="text" required maxlength="160" value="' + esc(itemAtOpen?.name || "") + '">' + (isTeam ? '<label for="crud-mission">Mission</label><textarea id="crud-mission" rows="3"></textarea><fieldset class="crud-goals"><legend>Ziele</legend><div id="crud-goal-list"></div><button type="button" id="crud-add-goal">+ Ziel hinzufügen</button></fieldset><label>Produkte dieses Teams</label><div id="crud-memberships"></div>' : '<label for="crud-description">Produktbeschreibung</label><textarea id="crud-description" placeholder="Was ist das Produkt?">' + esc(itemAtOpen?.description || "") + '</textarea><label for="crud-wiki">Wiki-Link (URL)</label><input id="crud-wiki" type="url" placeholder="https://..." value="' + esc(itemAtOpen?.wikiUrl || "") + '">') + '<div class="crud-actions"><button class="primary" type="submit">Übernehmen</button><button type="button" id="crud-cancel">Abbrechen</button></div>';
+        const mission = form2.querySelector("#crud-mission");
+        const readGoals = isTeam ? initializeGoals(form2, itemAtOpen?.goals ?? []) : null;
         if (isTeam) {
+          mission.value = itemAtOpen?.mission ?? "";
           const container = form2.querySelector("#crud-memberships");
-          const ids = item ? assigned(item, v3) : [];
+          const ids = itemAtOpen ? assigned(itemAtOpen, v3) : [];
           v3.products.forEach((p) => {
             const label = document.createElement("label");
             label.className = "crud-check";
@@ -6037,7 +6134,7 @@ dialog.app-drawer .flow-criteria-editor{padding:16px;margin-bottom:20px}dialog.a
             cb.type = "checkbox";
             cb.value = p.id;
             cb.checked = ids.includes(p.id);
-            const occupied = owner(p.id, v2, v3, item?.id);
+            const occupied = owner(p.id, v2, v3, itemAtOpen?.id);
             cb.disabled = !!occupied;
             label.append(
               cb,
@@ -6050,6 +6147,8 @@ dialog.app-drawer .flow-criteria-editor{padding:16px;margin-bottom:20px}dialog.a
           if (!v3.products.length)
             container.textContent = "Bitte zuerst ein Produkt erstellen.";
         }
+        const initialMission = mission?.value;
+        const initialGoals = JSON.stringify(readGoals?.());
         const drawer = app.UTGEdits?.createDialog?.() ?? document.createElement("dialog");
         drawer.className = "app-drawer";
         form2.querySelector("h3").id = "crud-drawer-title";
@@ -6064,8 +6163,8 @@ dialog.app-drawer .flow-criteria-editor{padding:16px;margin-bottom:20px}dialog.a
         form2.onsubmit = (e) => {
           e.preventDefault();
           try {
-            const v22 = read(V2), v32 = read(V3), items2 = isTeam ? v22.teams : v32.products, item2 = id ? items2.find((x) => x.id === id) : null;
-            if (id && !item2)
+            const v22 = read(V2), v32 = read(V3), items2 = isTeam ? v22.teams : v32.products, item = id ? items2.find((x) => x.id === id) : null;
+            if (id && !item)
               throw Error("Dieser Eintrag wurde inzwischen entfernt.");
             const name = form2.querySelector("#crud-name").value.trim();
             if (!name) return;
@@ -6073,17 +6172,17 @@ dialog.app-drawer .flow-criteria-editor{padding:16px;margin-bottom:20px}dialog.a
               (x) => x.id !== id && x.name.toLocaleLowerCase("de-CH") === name.toLocaleLowerCase("de-CH")
             ))
               return alert("Dieser Name existiert bereits.");
-            const record = item2 || {
+            const record = item || {
               id: (isTeam ? "team-" : "product-") + Date.now() + "-" + Math.random().toString(36).slice(2, 7),
               name
             };
             record.name = name;
             if (isTeam) {
-              const previous = item2 ? assigned(item2, v32) : [];
+              const previous = item ? assigned(item, v32) : [];
               const chosen = [
                 ...form2.querySelectorAll("#crud-memberships input:checked")
               ].map((c) => c.value);
-              if (!chosen.length && item2 && previous.length)
+              if (!chosen.length && item && previous.length)
                 return alert(
                   "Das letzte Produkt eines Teams kann nicht entfernt werden."
                 );
@@ -6091,8 +6190,26 @@ dialog.app-drawer .flow-criteria-editor{padding:16px;margin-bottom:20px}dialog.a
                 return alert(
                   "Ein Produkt ist bereits einem anderen Team zugeordnet."
                 );
+              if (mission.value !== initialMission) {
+                if (record.mission !== itemAtOpen?.mission)
+                  throw Error(
+                    "Die Mission wurde inzwischen geändert. Bitte öffne den Teamdialog erneut."
+                  );
+                if (mission.value.trim()) record.mission = mission.value;
+                else delete record.mission;
+              }
+              const goalTexts = readGoals();
+              if (JSON.stringify(goalTexts) !== initialGoals) {
+                if (JSON.stringify(record.goals) !== JSON.stringify(itemAtOpen?.goals))
+                  throw Error(
+                    "Die Ziele wurden inzwischen geändert. Bitte öffne den Teamdialog erneut."
+                  );
+                const goals = goalTexts.filter((goal) => goal.trim());
+                if (goals.length) record.goals = goals;
+                else delete record.goals;
+              }
               record.productIds = chosen;
-              if (!item2) {
+              if (!item) {
                 record.assignments = {};
                 record.description = "";
                 items2.push(record);
@@ -6107,7 +6224,7 @@ dialog.app-drawer .flow-criteria-editor{padding:16px;margin-bottom:20px}dialog.a
               record.description = form2.querySelector("#crud-description").value.trim();
               record.wikiUrl = form2.querySelector("#crud-wiki").value.trim();
               app.UTGStorage.validateWikiUrl(record.wikiUrl, record.name);
-              if (!item2) items2.push(record);
+              if (!item) items2.push(record);
               v32.product = record.id;
               app.UTGStorage.commitPair(v22, v32);
             }
@@ -8136,7 +8253,7 @@ dialog.app-drawer .flow-criteria-editor{padding:16px;margin-bottom:20px}dialog.a
       "use strict";
       const $ = (id) => document.getElementById(id);
       const header = document.querySelector("body > header");
-      header.querySelector("h1").innerHTML = '<span class="app-title">ART &amp; Leistungserbringer | Operating Model</span> <span class="app-version">v3.16 (RC7)</span>';
+      header.querySelector("h1").innerHTML = '<span class="app-title">ART &amp; Leistungserbringer | Operating Model</span> <span class="app-version">v3.16 (RC8)</span>';
       const toolbar = document.querySelector(".toolbar");
       const menu = document.createElement("details");
       menu.className = "app-file-menu";
@@ -10314,7 +10431,7 @@ body>header h1 .app-about-trigger{margin-left:auto;display:inline-flex;align-ite
       const dialog = app.UTGEdits?.createDialog?.() ?? document.createElement("dialog");
       dialog.id = "utg-about-dialog";
       dialog.setAttribute("aria-labelledby", "utg-about-title");
-      dialog.innerHTML = '<div class="app-about-header"><h2 id="utg-about-title">Über diese App</h2><button type="button" class="app-about-close" aria-label="Fenster schliessen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="app-about-content"><section aria-label="Über diese App"><h3>Zusammenarbeit klären. Gemeinsam liefern.</h3><p>Wenn mehrere Teams und Leistungserbringer an einem Produkt arbeiten, müssen Zuständigkeiten, Beiträge und Übergaben zusammenpassen. Diese App macht die Vereinbarungen sichtbar – vom Produktauftrag bis zur Bereitstellung und Betriebsübernahme.</p><p><strong>Damit klärt ihr:</strong></p><ul><li><strong>Wer welchen Beitrag leistet:</strong> Tätigkeiten, verantwortliche Rollen und Beiträge von ISCeco, BIT oder weiteren Leistungserbringern je Team festhalten.</li><li><strong>Wann Arbeit weitergehen kann:</strong> Bereitschaft, Qualitätskriterien und Übergaben für die sieben Flow-Phasen vereinbaren.</li><li><strong>Wo Entscheidungen fehlen:</strong> Offene Zuordnungen und unvollständige Vereinbarungen erkennen und gezielt bearbeiten.</li></ul><p><strong>Das Ergebnis:</strong> Eine gemeinsame Arbeitsgrundlage für die Abstimmung zwischen Teams, Product Management und Leistungserbringern.</p></section><section class="app-about-changelog" aria-labelledby="utg-changelog-title"><h3 id="utg-changelog-title">Change-log</h3><div id="utg-about-changelog"><p><strong>v3.16 (RC7) – Technische Überarbeitung</strong></p><ul><li>Mehrere ausführende Einheiten je Tätigkeit mit eigener Arbeitsteilung, Einbindung, Zusammenarbeit und optionalem LE-Service erfassen. Konfigurierte Teams sind direkt auswählbar.</li><li>Arbeitsstände aus RC4, RC5 und RC6 über JSON-Export und -Import übernehmen. RC7 speichert getrennt von älteren Versionen; Konfigurationsversion 5 bleibt mit RC6 kompatibel.</li><li>Operating Model in der gewählten Sicht mit aktiven Informationsebenen und vollständigen Texten als ein JPEG exportieren.</li></ul></div></section></div><div class="app-about-footer"><small class="app-about-credit">© 2026 <span class="app-credit-name" tabindex="0" aria-describedby="utg-credit-tooltip">flowlogic<span class="app-credit-tooltip" id="utg-credit-tooltip" role="tooltip">Stefan Mauron</span></span></small><button type="button" id="utg-about-dismiss">Schliessen</button></div>';
+      dialog.innerHTML = '<div class="app-about-header"><h2 id="utg-about-title">Über diese App</h2><button type="button" class="app-about-close" aria-label="Fenster schliessen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="app-about-content"><section aria-label="Über diese App"><h3>Zusammenarbeit klären. Gemeinsam liefern.</h3><p>Wenn mehrere Teams und Leistungserbringer an einem Produkt arbeiten, müssen Zuständigkeiten, Beiträge und Übergaben zusammenpassen. Diese App macht die Vereinbarungen sichtbar – vom Produktauftrag bis zur Bereitstellung und Betriebsübernahme.</p><p><strong>Damit klärt ihr:</strong></p><ul><li><strong>Wer welchen Beitrag leistet:</strong> Tätigkeiten, verantwortliche Rollen und Beiträge von ISCeco, BIT oder weiteren Leistungserbringern je Team festhalten.</li><li><strong>Wann Arbeit weitergehen kann:</strong> Bereitschaft, Qualitätskriterien und Übergaben für die sieben Flow-Phasen vereinbaren.</li><li><strong>Wo Entscheidungen fehlen:</strong> Offene Zuordnungen und unvollständige Vereinbarungen erkennen und gezielt bearbeiten.</li></ul><p><strong>Das Ergebnis:</strong> Eine gemeinsame Arbeitsgrundlage für die Abstimmung zwischen Teams, Product Management und Leistungserbringern.</p></section><section class="app-about-changelog" aria-labelledby="utg-changelog-title"><h3 id="utg-changelog-title">Change-log</h3><div id="utg-about-changelog"><p><strong>v3.16 (RC8) – Mission und Ziele pro Team</strong></p><ul><li>Mission und einzeln sortierbare Ziele im Teamdialog bearbeiten. Die Teamliste zeigt sie aufklappbar. Beide Angaben sind Teil der JSON-Konfiguration.</li><li>Mehrere ausführende Einheiten je Tätigkeit mit eigener Arbeitsteilung, Einbindung, Zusammenarbeit und optionalem LE-Service erfassen. Konfigurierte Teams sind direkt auswählbar.</li><li>Arbeitsstände aus RC4 bis RC7 über JSON-Export und -Import übernehmen. RC8 speichert getrennt von älteren Versionen; Konfigurationsversion 5 bleibt mit RC6 kompatibel.</li><li>Operating Model in der gewählten Sicht mit aktiven Informationsebenen und vollständigen Texten als ein JPEG exportieren.</li></ul></div></section></div><div class="app-about-footer"><small class="app-about-credit">© 2026 <span class="app-credit-name" tabindex="0" aria-describedby="utg-credit-tooltip">flowlogic<span class="app-credit-tooltip" id="utg-credit-tooltip" role="tooltip">Stefan Mauron</span></span></small><button type="button" id="utg-about-dismiss">Schliessen</button></div>';
       document.body.append(dialog);
       const close = dialog.querySelector(".app-about-close");
       trigger.onclick = () => {
@@ -11051,7 +11168,7 @@ body>header>.app-header-meta{flex-direction:column;align-items:flex-end;gap:6px}
         if (app.UTGEdits && !app.UTGEdits.canNavigate()) return;
         const input = app.UTGStorage.read(key), original = JSON.stringify(input), teams = app.UTGStorage.snapshot().v2?.teams || [];
         const ui = drawer(
-          "Flow-Standards vergleichen · v3.16 (RC7)",
+          "Flow-Standards vergleichen · v3.16 (RC8)",
           "Nur ausgewählte Bereiche werden ersetzt. Eigene Einträge im ausgewählten Bereich werden dabei ersetzt oder entfernt; alle anderen Bereiche bleiben erhalten. ART-weite Änderungen betreffen immer alle Teams. Nichts ist vorausgewählt."
         );
         ui.save.textContent = "Ausgewählte Standards übernehmen";
@@ -11238,7 +11355,7 @@ dialog.app-drawer label.flow-agreement-renewal{display:flex;align-items:flex-sta
       const view = selector.selectedOptions[0]?.textContent || "Operating Model";
       heading.textContent = "Operating Model · " + view;
       const meta = document.createElement("p");
-      meta.textContent = "v3.16 (RC7) · " + (/* @__PURE__ */ new Date()).toLocaleDateString("de-CH");
+      meta.textContent = "v3.16 (RC8) · " + (/* @__PURE__ */ new Date()).toLocaleDateString("de-CH");
       host.append(heading, meta, source);
       const style = document.createElement("style");
       style.textContent = `

@@ -27,6 +27,8 @@ export function initialize(app, browser = globalThis) {
     const css = document.createElement("style");
     css.textContent =
       ".crud-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.crud-entry{padding:10px 0;border-bottom:1px solid #e3e9f0}.crud-entry-head{display:flex;align-items:center;gap:7px}.crud-entry strong{flex:1;overflow-wrap:anywhere;font-size:var(--text-body)}.crud-entry button{padding:7px 9px;font-size:12px}.crud-entry button.danger{color:#a12c36;border-color:#dfb3b6}.crud-entry small{display:block;color:#65748a;margin-top:4px;overflow-wrap:anywhere}.crud-columns h3{margin:5px 0 8px}.crud-form{border:1px solid #d7e0ea;padding:14px;margin:12px 0;border-radius:9px;background:#f8fafc}.crud-form label{display:block;font-size:var(--text-body);font-weight:600;margin:10px 0 4px}.crud-form input[type=text],.crud-form input[type=url],.crud-form textarea{width:100%;box-sizing:border-box;padding:9px;border:1px solid #bccbdb;border-radius:6px;background:white}.crud-form textarea{min-height:90px;resize:vertical}.crud-check{display:flex;gap:8px;align-items:center;padding:5px 0}.crud-check input{width:auto}.crud-actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}.crud-url{color:#175a99;overflow-wrap:anywhere}@media(max-width:760px){.crud-columns{grid-template-columns:minmax(0,1fr)}}";
+    css.textContent +=
+      ".crud-team-profile{margin-top:8px}.crud-team-profile summary{cursor:pointer;width:fit-content}.crud-team-profile p,.crud-team-profile li{white-space:pre-wrap;overflow-wrap:anywhere}.crud-team-profile h4{margin:8px 0 4px}.crud-team-profile p,.crud-team-profile ol{margin:0 0 8px}.crud-team-profile ol{padding-inline-start:1.5rem}.crud-goals{border:0;padding:0;margin:12px 0;min-width:0}.crud-goals legend{font-weight:600}.app-drawer .crud-goals label{margin:8px 0 4px}.crud-goals textarea{min-height:0}.crud-goal-actions{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 10px}";
     document.head.appendChild(css);
     function assigned(t, v3) {
       return Array.isArray(t.productIds)
@@ -39,6 +41,95 @@ export function initialize(app, browser = globalThis) {
       return (v2.teams || []).find(
         (t) => t.id !== exclude && assigned(t, v3).includes(pid),
       );
+    }
+    function teamProfile(team) {
+      const goals = (team.goals ?? []).filter((goal) => goal.trim());
+      if (!team.mission?.trim() && !goals.length) return null;
+      const details = document.createElement("details");
+      details.className = "crud-team-profile";
+      const summary = document.createElement("summary");
+      summary.textContent = "Mission und Ziele";
+      summary.setAttribute("aria-label", "Mission und Ziele – " + team.name);
+      details.append(summary);
+      if (team.mission?.trim()) {
+        const title = document.createElement("h4");
+        title.textContent = "Mission";
+        const mission = document.createElement("p");
+        mission.textContent = team.mission;
+        details.append(title, mission);
+      }
+      if (goals.length) {
+        const title = document.createElement("h4");
+        title.textContent = "Ziele";
+        const list = document.createElement("ol");
+        for (const goal of goals) {
+          const item = document.createElement("li");
+          item.textContent = goal;
+          list.append(item);
+        }
+        details.append(title, list);
+      }
+      return details;
+    }
+    function initializeGoals(form, goals) {
+      const list = form.querySelector("#crud-goal-list"),
+        add = form.querySelector("#crud-add-goal");
+      const originalTexts = new WeakMap();
+      let nextId = 0;
+      function updatePositions() {
+        [...list.children].forEach((row, index) => {
+          const label = "Ziel " + (index + 1);
+          row.querySelector("label").textContent = label;
+          const [up, down, remove] = row.querySelectorAll("button");
+          up.disabled = index === 0;
+          down.disabled = index === list.children.length - 1;
+          up.setAttribute("aria-label", label + " nach oben verschieben");
+          down.setAttribute("aria-label", label + " nach unten verschieben");
+          remove.setAttribute("aria-label", label + " entfernen");
+        });
+      }
+      function appendGoal(value) {
+        const row = document.createElement("div");
+        row.innerHTML =
+          '<label></label><textarea rows="2"></textarea><div class="crud-goal-actions"><button type="button">Nach oben</button><button type="button">Nach unten</button><button type="button">Entfernen</button></div>';
+        const field = row.querySelector("textarea");
+        field.id = "crud-goal-" + ++nextId;
+        field.value = value;
+        // Textareas normalize line endings, including in goals that are only moved.
+        originalTexts.set(field, { text: value, displayed: field.value });
+        row.querySelector("label").htmlFor = field.id;
+        const [up, down, remove] = row.querySelectorAll("button");
+        up.onclick = () => {
+          row.previousElementSibling.before(row);
+          updatePositions();
+          (up.disabled ? down : up).focus();
+        };
+        down.onclick = () => {
+          row.before(row.nextElementSibling);
+          updatePositions();
+          (down.disabled ? up : down).focus();
+        };
+        remove.onclick = () => {
+          const neighbor = row.nextElementSibling ?? row.previousElementSibling;
+          row.remove();
+          updatePositions();
+          (neighbor?.querySelector("textarea") ?? add).focus();
+        };
+        list.append(row);
+        return field;
+      }
+      for (const goal of goals) appendGoal(goal);
+      updatePositions();
+      add.onclick = () => {
+        const field = appendGoal("");
+        updatePositions();
+        field.focus();
+      };
+      return () =>
+        [...list.querySelectorAll("textarea")].map((field) => {
+          const { text, displayed } = originalTexts.get(field);
+          return field.value === displayed ? text : field.value;
+        });
     }
     function draw() {
       const v2 = read(V2) || { teams: [] },
@@ -104,6 +195,8 @@ export function initialize(app, browser = globalThis) {
             }
           }
           row.appendChild(info);
+          const profile = type === "team" ? teamProfile(item) : null;
+          if (profile) row.append(profile);
           el.appendChild(row);
         });
       }
@@ -120,29 +213,34 @@ export function initialize(app, browser = globalThis) {
         };
       const isTeam = type === "team",
         items = isTeam ? v2.teams : v3.products,
-        item = id ? items.find((x) => x.id === id) : null;
+        itemAtOpen = id ? items.find((x) => x.id === id) : null;
       const form = document.createElement("form");
       form.id = "crud-edit-form";
       form.className = "crud-form";
       form.innerHTML =
         "<h3>" +
-        (item ? "Bearbeiten" : "Erstellen") +
+        (itemAtOpen ? "Bearbeiten" : "Erstellen") +
         ": " +
         (isTeam ? "Team" : "Produkt") +
         '</h3><label for="crud-name">Name</label><input id="crud-name" type="text" required maxlength="160" value="' +
-        esc(item?.name || "") +
+        esc(itemAtOpen?.name || "") +
         '">' +
         (isTeam
-          ? '<label>Produkte dieses Teams</label><div id="crud-memberships"></div>'
+          ? '<label for="crud-mission">Mission</label><textarea id="crud-mission" rows="3"></textarea><fieldset class="crud-goals"><legend>Ziele</legend><div id="crud-goal-list"></div><button type="button" id="crud-add-goal">+ Ziel hinzufügen</button></fieldset><label>Produkte dieses Teams</label><div id="crud-memberships"></div>'
           : '<label for="crud-description">Produktbeschreibung</label><textarea id="crud-description" placeholder="Was ist das Produkt?">' +
-            esc(item?.description || "") +
+            esc(itemAtOpen?.description || "") +
             '</textarea><label for="crud-wiki">Wiki-Link (URL)</label><input id="crud-wiki" type="url" placeholder="https://..." value="' +
-            esc(item?.wikiUrl || "") +
+            esc(itemAtOpen?.wikiUrl || "") +
             '">') +
         '<div class="crud-actions"><button class="primary" type="submit">Übernehmen</button><button type="button" id="crud-cancel">Abbrechen</button></div>';
+      const mission = form.querySelector("#crud-mission");
+      const readGoals = isTeam
+        ? initializeGoals(form, itemAtOpen?.goals ?? [])
+        : null;
       if (isTeam) {
+        mission.value = itemAtOpen?.mission ?? "";
         const container = form.querySelector("#crud-memberships");
-        const ids = item ? assigned(item, v3) : [];
+        const ids = itemAtOpen ? assigned(itemAtOpen, v3) : [];
         v3.products.forEach((p) => {
           const label = document.createElement("label");
           label.className = "crud-check";
@@ -150,7 +248,7 @@ export function initialize(app, browser = globalThis) {
           cb.type = "checkbox";
           cb.value = p.id;
           cb.checked = ids.includes(p.id);
-          const occupied = owner(p.id, v2, v3, item?.id);
+          const occupied = owner(p.id, v2, v3, itemAtOpen?.id);
           cb.disabled = !!occupied;
           label.append(
             cb,
@@ -163,6 +261,8 @@ export function initialize(app, browser = globalThis) {
         if (!v3.products.length)
           container.textContent = "Bitte zuerst ein Produkt erstellen.";
       }
+      const initialMission = mission?.value;
+      const initialGoals = JSON.stringify(readGoals?.());
       const drawer =
         app.UTGEdits?.createDialog?.() ?? document.createElement("dialog");
       drawer.className = "app-drawer";
@@ -217,6 +317,27 @@ export function initialize(app, browser = globalThis) {
               return alert(
                 "Ein Produkt ist bereits einem anderen Team zugeordnet.",
               );
+            if (mission.value !== initialMission) {
+              if (record.mission !== itemAtOpen?.mission)
+                throw Error(
+                  "Die Mission wurde inzwischen geändert. Bitte öffne den Teamdialog erneut.",
+                );
+              if (mission.value.trim()) record.mission = mission.value;
+              else delete record.mission;
+            }
+            const goalTexts = readGoals();
+            if (JSON.stringify(goalTexts) !== initialGoals) {
+              if (
+                JSON.stringify(record.goals) !==
+                JSON.stringify(itemAtOpen?.goals)
+              )
+                throw Error(
+                  "Die Ziele wurden inzwischen geändert. Bitte öffne den Teamdialog erneut.",
+                );
+              const goals = goalTexts.filter((goal) => goal.trim());
+              if (goals.length) record.goals = goals;
+              else delete record.goals;
+            }
             record.productIds = chosen;
             if (!item) {
               record.assignments = {};

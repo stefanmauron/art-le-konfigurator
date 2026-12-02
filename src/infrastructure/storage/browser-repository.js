@@ -199,6 +199,18 @@ export function initialize(app, browser = globalThis) {
       const assigned = new Set(),
         productIds = new Set(b.v3.products.map((p) => p.id));
       for (const team of b.v2.teams) {
+        if (team.mission !== undefined && typeof team.mission !== "string")
+          fail("Team «" + team.name + "»: Die Mission muss ein Text sein.");
+        if (
+          team.goals !== undefined &&
+          (!Array.isArray(team.goals) ||
+            team.goals.some((goal) => typeof goal !== "string"))
+        )
+          fail(
+            "Team «" +
+              team.name +
+              "»: Die Ziele müssen als Liste von Texten vorliegen.",
+          );
         if (team.assignments !== undefined && !object(team.assignments))
           fail("Ungültige Team-Zuordnungen");
         if (team.productIds !== undefined) {

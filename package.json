@@ -1,6 +1,6 @@
 {
   "name": "utg-le-configurator",
-  "version": "3.16.0-rc.7",
+  "version": "3.16.0-rc.8",
   "private": true,
   "type": "module",
   "scripts": {
@@ -23,7 +23,8 @@
     "test:flow-basic": "node tests/run-browser-family.cjs flow",
     "test:all": "node tests/run-all.cjs",
     "test:jpeg": "node tests/jpeg-export.cjs",
-    "test:contributions": "node tests/contributions.cjs"
+    "test:contributions": "node tests/contributions.cjs",
+    "test:team-profile": "node tests/team-profile.cjs"
   },
   "devDependencies": {
     "acorn": "8.15.0",

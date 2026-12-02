@@ -1,7 +1,7 @@
 {
   "version": "3.16",
-  "stage": "RC7",
-  "label": "v3.16 (RC7)",
-  "exportFilename": "UTG-LE_Konfiguration_v3.16_RC7.json",
-  "storageNamespace": "utg-le-rc7:"
+  "stage": "RC8",
+  "label": "v3.16 (RC8)",
+  "exportFilename": "UTG-LE_Konfiguration_v3.16_RC8.json",
+  "storageNamespace": "utg-le-rc8:"
 }

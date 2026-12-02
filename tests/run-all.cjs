@@ -25,6 +25,7 @@ const defaultSuites = [
   "test:release",
   "test:jpeg",
   "test:contributions",
+  "test:team-profile",
 ];
 const suites = process.argv.length > 2 ? process.argv.slice(2) : defaultSuites;
 if (suites.some((s) => !defaultSuites.includes(s)))

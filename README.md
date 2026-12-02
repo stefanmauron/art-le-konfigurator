@@ -1,24 +1,24 @@
-# ART-/LE-Konfigurator v3.16 RC7
+# ART-/LE-Konfigurator v3.16 RC8
 
 Teams und Leistungserbringer halten Zuständigkeiten, Leistungsbeiträge und Regeln für den gemeinsamen Flow fest. Der Konfigurator läuft als einzelne HTML-Datei lokal im Browser.
 
-**[Konfigurator RC7 herunterladen](https://github.com/stefanmauron/art-le-konfigurator/raw/refs/heads/main/dist/UTG-LE_Operating_Model_v3.16_RC7.html)** · [Datei auf GitHub](dist/UTG-LE_Operating_Model_v3.16_RC7.html)
+**[Konfigurator RC8 herunterladen](https://github.com/stefanmauron/art-le-konfigurator/raw/refs/heads/main/dist/UTG-LE_Operating_Model_v3.16_RC8.html)** · [Datei auf GitHub](dist/UTG-LE_Operating_Model_v3.16_RC8.html)
 
-Die HTML-Datei herunterladen und öffnen. Für die Nutzung sind weder Server noch Installation erforderlich. RC7 behält die Leistungsbeiträge mehrerer Einheiten je Tätigkeit und den JPEG-Export des Operating Models aus RC6 bei. Das Release überarbeitet gezielt die interne Prüf-, Matrix- und Dateilogik. [Releasehinweise RC7](dokumentation/release-v3.16-rc7.md)
+Die HTML-Datei herunterladen und öffnen. Für die Nutzung sind weder Server noch Installation erforderlich. Im Teamdialog lassen sich die Mission und mehrere einzeln bearbeitbare Ziele erfassen. Die Ziele können umsortiert werden. In der Teamliste sind ausgefüllte Angaben aufklappbar. Der JSON-Austausch enthält Mission, Ziele und deren Reihenfolge. [Releasehinweise RC8](dokumentation/release-v3.16-rc8.md)
 
 ## Einen vorhandenen Arbeitsstand übernehmen
 
 1. In der bisherigen App den Arbeitsstand als JSON exportieren.
-2. RC7 öffnen und die JSON-Datei über «Konfiguration importieren» übernehmen.
-3. Den übernommenen Stand prüfen. Bei Bedarf mit RC7 erneut exportieren.
+2. RC8 öffnen und die JSON-Datei über «Konfiguration importieren» übernehmen.
+3. Den übernommenen Stand prüfen. Bei Bedarf mit RC8 erneut exportieren.
 
-RC7 verwendet den eigenen lokalen Speichernamensraum `utg-le-rc7:`. Der Import unterstützt die Exportformate 4 und 5 und ersetzt den gesamten lokalen RC7-Arbeitsstand. Falls in RC7 bereits ein Arbeitsstand besteht, diesen zuerst exportieren. Die importierte Datei und der getrennte Speicher der vorherigen App bleiben erhalten.
+RC8 verwendet den eigenen lokalen Speichernamensraum `utg-le-rc8:`. Der Import unterstützt die Exportformate 4 und 5 und ersetzt den gesamten lokalen RC8-Arbeitsstand. Falls in RC8 bereits ein Arbeitsstand besteht, diesen zuerst exportieren. Die importierte Datei und der getrennte Speicher der vorherigen App bleiben erhalten.
 
 ## Zwei Arbeitsstände zusammenführen
 
 **[Zusammenführungswerkzeug v1.2.0 herunterladen](https://github.com/stefanmauron/art-le-konfigurator/raw/refs/heads/main/dist/UTG-LE_Konfiguration_zusammenfuehren_v1.2.0.html)** · [Bedienung und Regeln](merge-tool/README.md)
 
-Das Werkzeug führt zwei JSON-Exporte ab v3.16 RC3 zusammen, einschliesslich RC6 und RC7 mit Mehrfachbeiträgen. Bei unterschiedlichen Inhalten entscheidet die nutzende Person, welchen Stand sie übernimmt. Der Download der Importdatei wird erst nach ausdrücklicher Bestätigung erkannter Inhaltsrückgänge freigegeben.
+Das Werkzeug führt zwei JSON-Exporte ab v3.16 RC3 zusammen, einschliesslich RC6 und RC7 mit Mehrfachbeiträgen. Version 1.2.0 weist Exporte mit den neuen RC8-Profilfeldern zurück. Bei unterschiedlichen Inhalten entscheidet die nutzende Person, welchen Stand sie übernimmt. Der Download der Importdatei wird erst nach ausdrücklicher Bestätigung erkannter Inhaltsrückgänge freigegeben.
 
 ## Entwicklung und Prüfung
 
@@ -40,4 +40,4 @@ Für die mitgelieferten Browserprüfungen werden Chrome und ein lokal verfügbar
 npm run test:all
 ```
 
-Der Runner nutzt bei Bedarf einen lokalen Testserver auf `127.0.0.1:8773` und legt die Ergebnisse unter `.test-output/all-rc7/` ab. Die Vergleichs-HTML-Dateien unter `tests/fixtures/reference/` dienen den automatisierten Regressionen. Die aktuellen Download-Dateien stehen unter `dist/`.
+Der Runner nutzt bei Bedarf einen lokalen Testserver auf `127.0.0.1:8773` und legt die Ergebnisse unter `.test-output/all-rc8/` ab. Die Vergleichs-HTML-Dateien unter `tests/fixtures/reference/` dienen den automatisierten Regressionen. Die aktuellen Download-Dateien stehen unter `dist/`.

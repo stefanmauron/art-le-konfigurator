@@ -1,0 +1,2449 @@
+{
+  "format": "utg-le-complete",
+  "version": 5,
+  "appVersion": "3.16",
+  "releaseStage": "RC7",
+  "exported": "2026-12-02T12:13:26.955Z",
+  "v2": {
+    "teams": [
+      {
+        "id": "load-team-001",
+        "name": "Lastteam 001 · Geschäftsverwaltung Bund",
+        "description": "Reproduzierbare synthetische Testkonfiguration",
+        "assignments": {},
+        "productIds": [
+          "load-product-0001"
+        ]
+      },
+      {
+        "id": "load-team-002",
+        "name": "Lastteam 002 · Geschäftsverwaltung Bund",
+        "description": "Reproduzierbare synthetische Testkonfiguration",
+        "assignments": {},
+        "productIds": [
+          "load-product-0002"
+        ]
+      }
+    ],
+    "selected": "load-team-001"
+  },
+  "v3": {
+    "schema": 3,
+    "products": [
+      {
+        "id": "load-product-0001",
+        "name": "Lastprodukt 0001 · Informationsführung",
+        "description": "Synthetisches Produkt für die Freigabeprüfung.",
+        "wikiUrl": "https://example.invalid/load/1"
+      },
+      {
+        "id": "load-product-0002",
+        "name": "Lastprodukt 0002 · Informationsführung",
+        "description": "Synthetisches Produkt für die Freigabeprüfung.",
+        "wikiUrl": "https://example.invalid/load/2"
+      }
+    ],
+    "configs": {
+      "load-team-001::flow": {
+        "status": "Entwurf",
+        "entries": {
+          "Bedarfserfassung": {
+            "org": "ISCeco",
+            "orgSource": "explicit",
+            "embedding": "Leistungserbringer ausserhalb des ART",
+            "interaction": "Gemeinsame Erarbeitung",
+            "business": "PO 1",
+            "technical": "Tech 1",
+            "operations": "Ops 1",
+            "service": "",
+            "note": "Seed 20261105 · activity-01 · 2224"
+          },
+          "Requirements Engineering": {
+            "org": "Noch zu klären",
+            "orgSource": "explicit",
+            "embedding": "Shared Services",
+            "interaction": "Gemeinsame Erarbeitung",
+            "business": "PO 1",
+            "technical": "Tech 1",
+            "operations": "Ops 1",
+            "service": "",
+            "note": "Seed 20261105 · activity-03 · 74419"
+          },
+          "Feature-Planung und -Refinement": {
+            "org": "Nicht erforderlich",
+            "orgSource": "explicit",
+            "embedding": "Anderes Team im selben ART",
+            "interaction": "Befähigung",
+            "business": "PO 1",
+            "technical": "Tech 1",
+            "operations": "Ops 1",
+            "service": "",
+            "note": "Seed 20261105 · activity-04 · 18570"
+          },
+          "Solution Design": {
+            "org": "ART",
+            "orgSource": "explicit",
+            "embedding": "Im Team integriert",
+            "interaction": "Befähigung",
+            "business": "PO 1",
+            "technical": "Tech 1",
+            "operations": "Ops 1",
+            "service": "default-monitoring",
+            "note": "Seed 20261105 · activity-05 · 22784"
+          },
+          "Architektur-Alignment": {
+            "org": "ART",
+            "orgSource": "explicit",
+            "embedding": "Shared Services",
+            "interaction": "Gemeinsame Erarbeitung",
+            "business": "PO 1",
+            "technical": "Tech 1",
+            "operations": "Ops 1",
+            "service": "",
+            "note": "Seed 20261105 · activity-06 · 87843"
+          },
+          "Security- und Compliance-Anforderungen": {
+            "org": "BIT",
+            "orgSource": "explicit",
+            "embedding": "Anderes Team im selben ART",
+            "interaction": "Servicebezug",
+            "business": "PO 1",
+            "technical": "Tech 1",
+            "operations": "Ops 1",
+            "service": "default-audit-trails",
+            "note": "Seed 20261105 · activity-07 · 85265"
+          },
+          "Architekturentscheid / Freigabe": {
+            "org": "BIT",
+            "orgSource": "explicit",
+            "embedding": "Leistungserbringer ausserhalb des ART",
+            "interaction": "Befähigung",
+            "business": "PO 1",
+            "technical": "Tech 1",
+            "operations": "Ops 1",
+            "service": "default-operations",
+            "note": "Seed 20261105 · activity-08 · 48751"
+          },
+          "Kapazitäts- und Abhängigkeitsplanung": {
+            "org": "Noch zu klären",
+            "orgSource": "explicit",
+            "embedding": "Anderes Team im selben ART",
+            "interaction": "Servicebezug",
+            "business": "PO 1",
+            "technical": "Tech 1",
+            "operations": "Ops 1",
+            "service": "default-deployment",
+            "note": "Seed 20261105 · activity-09 · 19357"
+          },
+          "Test- und Releaseplanung": {
+            "org": "Nicht erforderlich",
+            "orgSource": "explicit",
+            "embedding": "Leistungserbringer ausserhalb des ART",
+            "interaction": "Gemeinsame Erarbeitung",
+            "business": "PO 1",
+            "technical": "Tech 1",
+            "operations": "Ops 1",
+            "service": "default-integration-tests",
+            "note": "Seed 20261105 · activity-10 · 31675"
+          },
+          "Entwicklung": {
+            "org": "ART",
+            "orgSource": "explicit",
+            "embedding": "Anderes Team im selben ART",
+            "interaction": "Gemeinsame Erarbeitung",
+            "business": "PO 1",
+            "technical": "Tech 1",
+            "operations": "Ops 1",
+            "service": "",
+            "note": "Seed 20261105 · activity-11 · 4178"
+          },
+          "Konfigurationsmanagement": {
+            "org": "Noch zu klären",
+            "orgSource": "explicit",
+            "embedding": "Im Team integriert",
+            "interaction": "Gemeinsame Erarbeitung",
+            "business": "PO 1",
+            "technical": "Tech 1",
+            "operations": "Ops 1",
+            "service": "default-deployment",
+            "note": "Seed 20261105 · activity-12 · 42824"
+          },
+          "Unit-Tests": {
+            "org": "Nicht erforderlich",
+            "orgSource": "explicit",
+            "embedding": "Shared Services",
+            "interaction": "Servicebezug",
+            "business": "PO 1",
+            "technical": "Tech 1",
+            "operations": "Ops 1",
+            "service": "default-audit-trails",
+            "note": "Seed 20261105 · activity-13 · 53678"
+          },
+          "Funktionale Tests": {
+            "org": "ART",
+            "orgSource": "explicit",
+            "embedding": "Im Team integriert",
+            "interaction": "Befähigung",
+            "business": "PO 1",
+            "technical": "Tech 1",
+            "operations": "Ops 1",
+            "service": "",
+            "note": "Seed 20261105 · activity-14 · 98969"
+          },
+          "Code-Review": {
+            "org": "Noch zu klären",
+            "orgSource": "explicit",
+            "embedding": "Leistungserbringer ausserhalb des ART",
+            "interaction": "Servicebezug",
+            "business": "PO 1",
+            "technical": "Tech 1",
+            "operations": "Ops 1",
+            "service": "",
+            "note": "Seed 20261105 · activity-15 · 22488"
+          },
+          "Continuous Integration": {
+            "org": "ISCeco",
+            "orgSource": "explicit",
+            "embedding": "Shared Services",
+            "interaction": "Befähigung",
+            "business": "PO 1",
+            "technical": "Tech 1",
+            "operations": "Ops 1",
+            "service": "",
+            "note": "Seed 20261105 · activity-30 · 66395"
+          },
+          "Integrationstests": {
+            "org": "Noch zu klären",
+            "orgSource": "explicit",
+            "embedding": "Anderes Team im selben ART",
+            "interaction": "Befähigung",
+            "business": "PO 1",
+            "technical": "Tech 1",
+            "operations": "Ops 1",
+            "service": "",
+            "note": "Seed 20261105 · activity-16 · 12242"
+          },
+          "Sicherheitstests": {
+            "org": "Nicht erforderlich",
+            "orgSource": "explicit",
+            "embedding": "Im Team integriert",
+            "interaction": "Gemeinsame Erarbeitung",
+            "business": "PO 1",
+            "technical": "Tech 1",
+            "operations": "Ops 1",
+            "service": "",
+            "note": "Seed 20261105 · activity-18 · 42349"
+          },
+          "Performance-Tests": {
+            "org": "ISCeco",
+            "orgSource": "explicit",
+            "embedding": "Leistungserbringer ausserhalb des ART",
+            "interaction": "Befähigung",
+            "business": "PO 1",
+            "technical": "Tech 1",
+            "operations": "Ops 1",
+            "service": "",
+            "note": "Seed 20261105 · activity-19 · 27004"
+          },
+          "End-to-End-Tests": {
+            "org": "BIT",
+            "orgSource": "explicit",
+            "embedding": "Shared Services",
+            "interaction": "Gemeinsame Erarbeitung",
+            "business": "PO 1",
+            "technical": "Tech 1",
+            "operations": "Ops 1",
+            "service": "",
+            "note": "Seed 20261105 · activity-17 · 60111"
+          },
+          "Fachliche Abnahme": {
+            "org": "Nicht erforderlich",
+            "orgSource": "explicit",
+            "embedding": "Anderes Team im selben ART",
+            "interaction": "Gemeinsame Erarbeitung",
+            "business": "PO 1",
+            "technical": "Tech 1",
+            "operations": "Ops 1",
+            "service": "default-operations",
+            "note": "Seed 20261105 · activity-20 · 10301"
+          },
+          "Deployment": {
+            "org": "ISCeco",
+            "orgSource": "explicit",
+            "embedding": "Leistungserbringer ausserhalb des ART",
+            "interaction": "Servicebezug",
+            "business": "PO 1",
+            "technical": "Tech 1",
+            "operations": "Ops 1",
+            "service": "default-integration-tests",
+            "note": "Seed 20261105 · activity-21 · 73339"
+          },
+          "Technische Integration": {
+            "org": "ISCeco",
+            "orgSource": "explicit",
+            "embedding": "Anderes Team im selben ART",
+            "interaction": "Befähigung",
+            "business": "PO 1",
+            "technical": "Tech 1",
+            "operations": "Ops 1",
+            "service": "",
+            "note": "Seed 20261105 · activity-31 · 88498"
+          },
+          "Releasefreigabe": {
+            "org": "ART",
+            "orgSource": "explicit",
+            "embedding": "Im Team integriert",
+            "interaction": "Befähigung",
+            "business": "PO 1",
+            "technical": "Tech 1",
+            "operations": "Ops 1",
+            "service": "",
+            "note": "Seed 20261105 · activity-22 · 99309"
+          },
+          "Betriebsübergabe": {
+            "org": "ART",
+            "orgSource": "explicit",
+            "embedding": "Leistungserbringer ausserhalb des ART",
+            "interaction": "Befähigung",
+            "business": "PO 1",
+            "technical": "Tech 1",
+            "operations": "Ops 1",
+            "service": "default-operations",
+            "note": "Seed 20261105 · activity-23 · 26699"
+          },
+          "Feature-Abschluss / Lessons Learned": {
+            "org": "BIT",
+            "orgSource": "explicit",
+            "embedding": "Anderes Team im selben ART",
+            "interaction": "Servicebezug",
+            "business": "PO 1",
+            "technical": "Tech 1",
+            "operations": "Ops 1",
+            "service": "",
+            "note": "Seed 20261105 · activity-25 · 290"
+          },
+          "Strategische Einordnung und Priorisierung": {
+            "org": "ART",
+            "orgSource": "explicit",
+            "embedding": "Im Team integriert",
+            "interaction": "Gemeinsame Erarbeitung",
+            "business": "PO 1",
+            "technical": "Tech 1",
+            "operations": "Ops 1",
+            "service": "default-audit-trails",
+            "note": "Seed 20261105 · activity-02 · 1336"
+          },
+          "Rollback-Bereitschaft prüfen": {
+            "org": "ISCeco",
+            "orgSource": "explicit",
+            "embedding": "Shared Services",
+            "interaction": "Gemeinsame Erarbeitung",
+            "business": "PO 1",
+            "technical": "Tech 1",
+            "operations": "Ops 1",
+            "service": "default-monitoring",
+            "note": "Seed 20261105 · activity-32 · 5694"
+          },
+          "Wirkungskontrolle / Nutzungsanalyse": {
+            "org": "Nicht erforderlich",
+            "orgSource": "explicit",
+            "embedding": "Im Team integriert",
+            "interaction": "Befähigung",
+            "business": "PO 1",
+            "technical": "Tech 1",
+            "operations": "Ops 1",
+            "service": "",
+            "note": "Seed 20261105 · activity-24 · 95305"
+          },
+          "Monitoring und Audit-Trails": {
+            "org": "ART",
+            "orgSource": "explicit",
+            "embedding": "Leistungserbringer ausserhalb des ART",
+            "interaction": "Gemeinsame Erarbeitung",
+            "business": "PO 1",
+            "technical": "Tech 1",
+            "operations": "Ops 1",
+            "service": "",
+            "note": "Seed 20261105 · activity-26 · 27752"
+          },
+          "Operations / Incident Management": {
+            "org": "Noch zu klären",
+            "orgSource": "explicit",
+            "embedding": "Shared Services",
+            "interaction": "Servicebezug",
+            "business": "PO 1",
+            "technical": "Tech 1",
+            "operations": "Ops 1",
+            "service": "",
+            "note": "Seed 20261105 · activity-27 · 35339"
+          },
+          "Dependency Management": {
+            "org": "Noch zu klären",
+            "orgSource": "explicit",
+            "embedding": "Anderes Team im selben ART",
+            "interaction": "Servicebezug",
+            "business": "PO 1",
+            "technical": "Tech 1",
+            "operations": "Ops 1",
+            "service": "default-deployment",
+            "note": "Seed 20261105 · activity-28 · 31833"
+          },
+          "Dokumentation und Qualitätsmanagement": {
+            "org": "ISCeco",
+            "orgSource": "explicit",
+            "embedding": "Leistungserbringer ausserhalb des ART",
+            "interaction": "Befähigung",
+            "business": "PO 1",
+            "technical": "Tech 1",
+            "operations": "Ops 1",
+            "service": "",
+            "note": "Seed 20261105 · activity-29 · 59384"
+          }
+        }
+      },
+      "load-team-002::flow": {
+        "status": "Entwurf",
+        "entries": {
+          "Bedarfserfassung": {
+            "org": "Noch zu klären",
+            "orgSource": "explicit",
+            "embedding": "Shared Services",
+            "interaction": "Gemeinsame Erarbeitung",
+            "business": "PO 2",
+            "technical": "Tech 2",
+            "operations": "Ops 2",
+            "service": "",
+            "note": "Seed 20261105 · activity-01 · 69083"
+          },
+          "Requirements Engineering": {
+            "org": "ISCeco",
+            "orgSource": "explicit",
+            "embedding": "Anderes Team im selben ART",
+            "interaction": "Servicebezug",
+            "business": "PO 2",
+            "technical": "Tech 2",
+            "operations": "Ops 2",
+            "service": "",
+            "note": "Seed 20261105 · activity-03 · 63730"
+          },
+          "Feature-Planung und -Refinement": {
+            "org": "BIT",
+            "orgSource": "explicit",
+            "embedding": "Im Team integriert",
+            "interaction": "Servicebezug",
+            "business": "PO 2",
+            "technical": "Tech 2",
+            "operations": "Ops 2",
+            "service": "default-deployment",
+            "note": "Seed 20261105 · activity-04 · 62952"
+          },
+          "Solution Design": {
+            "org": "Nicht erforderlich",
+            "orgSource": "explicit",
+            "embedding": "Shared Services",
+            "interaction": "Befähigung",
+            "business": "PO 2",
+            "technical": "Tech 2",
+            "operations": "Ops 2",
+            "service": "",
+            "note": "Seed 20261105 · activity-05 · 76907"
+          },
+          "Architektur-Alignment": {
+            "org": "ISCeco",
+            "orgSource": "explicit",
+            "embedding": "Anderes Team im selben ART",
+            "interaction": "Servicebezug",
+            "business": "PO 2",
+            "technical": "Tech 2",
+            "operations": "Ops 2",
+            "service": "",
+            "note": "Seed 20261105 · activity-06 · 82882"
+          },
+          "Security- und Compliance-Anforderungen": {
+            "org": "Noch zu klären",
+            "orgSource": "explicit",
+            "embedding": "Im Team integriert",
+            "interaction": "Servicebezug",
+            "business": "PO 2",
+            "technical": "Tech 2",
+            "operations": "Ops 2",
+            "service": "",
+            "note": "Seed 20261105 · activity-07 · 91165"
+          },
+          "Architekturentscheid / Freigabe": {
+            "org": "Noch zu klären",
+            "orgSource": "explicit",
+            "embedding": "Leistungserbringer ausserhalb des ART",
+            "interaction": "Befähigung",
+            "business": "PO 2",
+            "technical": "Tech 2",
+            "operations": "Ops 2",
+            "service": "default-operations",
+            "note": "Seed 20261105 · activity-08 · 38107"
+          },
+          "Kapazitäts- und Abhängigkeitsplanung": {
+            "org": "ISCeco",
+            "orgSource": "explicit",
+            "embedding": "Anderes Team im selben ART",
+            "interaction": "Gemeinsame Erarbeitung",
+            "business": "PO 2",
+            "technical": "Tech 2",
+            "operations": "Ops 2",
+            "service": "",
+            "note": "Seed 20261105 · activity-09 · 39890"
+          },
+          "Test- und Releaseplanung": {
+            "org": "ART",
+            "orgSource": "explicit",
+            "embedding": "Im Team integriert",
+            "interaction": "Gemeinsame Erarbeitung",
+            "business": "PO 2",
+            "technical": "Tech 2",
+            "operations": "Ops 2",
+            "service": "",
+            "note": "Seed 20261105 · activity-10 · 11469"
+          },
+          "Entwicklung": {
+            "org": "Noch zu klären",
+            "orgSource": "explicit",
+            "embedding": "Leistungserbringer ausserhalb des ART",
+            "interaction": "Gemeinsame Erarbeitung",
+            "business": "PO 2",
+            "technical": "Tech 2",
+            "operations": "Ops 2",
+            "service": "",
+            "note": "Seed 20261105 · activity-11 · 20796"
+          },
+          "Konfigurationsmanagement": {
+            "org": "BIT",
+            "orgSource": "explicit",
+            "embedding": "Shared Services",
+            "interaction": "Servicebezug",
+            "business": "PO 2",
+            "technical": "Tech 2",
+            "operations": "Ops 2",
+            "service": "default-audit-trails",
+            "note": "Seed 20261105 · activity-12 · 68706"
+          },
+          "Unit-Tests": {
+            "org": "BIT",
+            "orgSource": "explicit",
+            "embedding": "Im Team integriert",
+            "interaction": "Gemeinsame Erarbeitung",
+            "business": "PO 2",
+            "technical": "Tech 2",
+            "operations": "Ops 2",
+            "service": "",
+            "note": "Seed 20261105 · activity-13 · 65117"
+          },
+          "Funktionale Tests": {
+            "org": "Nicht erforderlich",
+            "orgSource": "explicit",
+            "embedding": "Leistungserbringer ausserhalb des ART",
+            "interaction": "Gemeinsame Erarbeitung",
+            "business": "PO 2",
+            "technical": "Tech 2",
+            "operations": "Ops 2",
+            "service": "default-integration-tests",
+            "note": "Seed 20261105 · activity-14 · 72507"
+          },
+          "Code-Review": {
+            "org": "ART",
+            "orgSource": "explicit",
+            "embedding": "Anderes Team im selben ART",
+            "interaction": "Befähigung",
+            "business": "PO 2",
+            "technical": "Tech 2",
+            "operations": "Ops 2",
+            "service": "default-operations",
+            "note": "Seed 20261105 · activity-15 · 32681"
+          },
+          "Continuous Integration": {
+            "org": "ISCeco",
+            "orgSource": "explicit",
+            "embedding": "Leistungserbringer ausserhalb des ART",
+            "interaction": "Servicebezug",
+            "business": "PO 2",
+            "technical": "Tech 2",
+            "operations": "Ops 2",
+            "service": "default-operations",
+            "note": "Seed 20261105 · activity-30 · 78599"
+          },
+          "Integrationstests": {
+            "org": "Noch zu klären",
+            "orgSource": "explicit",
+            "embedding": "Anderes Team im selben ART",
+            "interaction": "Servicebezug",
+            "business": "PO 2",
+            "technical": "Tech 2",
+            "operations": "Ops 2",
+            "service": "default-monitoring",
+            "note": "Seed 20261105 · activity-16 · 89141"
+          },
+          "Sicherheitstests": {
+            "org": "ART",
+            "orgSource": "explicit",
+            "embedding": "Leistungserbringer ausserhalb des ART",
+            "interaction": "Gemeinsame Erarbeitung",
+            "business": "PO 2",
+            "technical": "Tech 2",
+            "operations": "Ops 2",
+            "service": "default-audit-trails",
+            "note": "Seed 20261105 · activity-18 · 72883"
+          },
+          "Performance-Tests": {
+            "org": "Noch zu klären",
+            "orgSource": "explicit",
+            "embedding": "Anderes Team im selben ART",
+            "interaction": "Servicebezug",
+            "business": "PO 2",
+            "technical": "Tech 2",
+            "operations": "Ops 2",
+            "service": "",
+            "note": "Seed 20261105 · activity-19 · 8330"
+          },
+          "End-to-End-Tests": {
+            "org": "ART",
+            "orgSource": "explicit",
+            "embedding": "Im Team integriert",
+            "interaction": "Gemeinsame Erarbeitung",
+            "business": "PO 2",
+            "technical": "Tech 2",
+            "operations": "Ops 2",
+            "service": "",
+            "note": "Seed 20261105 · activity-17 · 38917"
+          },
+          "Fachliche Abnahme": {
+            "org": "BIT",
+            "orgSource": "explicit",
+            "embedding": "Leistungserbringer ausserhalb des ART",
+            "interaction": "Gemeinsame Erarbeitung",
+            "business": "PO 2",
+            "technical": "Tech 2",
+            "operations": "Ops 2",
+            "service": "default-monitoring",
+            "note": "Seed 20261105 · activity-20 · 51427"
+          },
+          "Deployment": {
+            "org": "Noch zu klären",
+            "orgSource": "explicit",
+            "embedding": "Anderes Team im selben ART",
+            "interaction": "Servicebezug",
+            "business": "PO 2",
+            "technical": "Tech 2",
+            "operations": "Ops 2",
+            "service": "default-monitoring",
+            "note": "Seed 20261105 · activity-21 · 38545"
+          },
+          "Technische Integration": {
+            "org": "ISCeco",
+            "orgSource": "explicit",
+            "embedding": "Leistungserbringer ausserhalb des ART",
+            "interaction": "Gemeinsame Erarbeitung",
+            "business": "PO 2",
+            "technical": "Tech 2",
+            "operations": "Ops 2",
+            "service": "",
+            "note": "Seed 20261105 · activity-31 · 93008"
+          },
+          "Releasefreigabe": {
+            "org": "BIT",
+            "orgSource": "explicit",
+            "embedding": "Shared Services",
+            "interaction": "Gemeinsame Erarbeitung",
+            "business": "PO 2",
+            "technical": "Tech 2",
+            "operations": "Ops 2",
+            "service": "default-monitoring",
+            "note": "Seed 20261105 · activity-22 · 77782"
+          },
+          "Betriebsübergabe": {
+            "org": "ISCeco",
+            "orgSource": "explicit",
+            "embedding": "Im Team integriert",
+            "interaction": "Gemeinsame Erarbeitung",
+            "business": "PO 2",
+            "technical": "Tech 2",
+            "operations": "Ops 2",
+            "service": "",
+            "note": "Seed 20261105 · activity-23 · 87009"
+          },
+          "Feature-Abschluss / Lessons Learned": {
+            "org": "ISCeco",
+            "orgSource": "explicit",
+            "embedding": "Leistungserbringer ausserhalb des ART",
+            "interaction": "Gemeinsame Erarbeitung",
+            "business": "PO 2",
+            "technical": "Tech 2",
+            "operations": "Ops 2",
+            "service": "default-integration-tests",
+            "note": "Seed 20261105 · activity-25 · 96255"
+          },
+          "Strategische Einordnung und Priorisierung": {
+            "org": "Nicht erforderlich",
+            "orgSource": "explicit",
+            "embedding": "Anderes Team im selben ART",
+            "interaction": "Befähigung",
+            "business": "PO 2",
+            "technical": "Tech 2",
+            "operations": "Ops 2",
+            "service": "",
+            "note": "Seed 20261105 · activity-02 · 17254"
+          },
+          "Rollback-Bereitschaft prüfen": {
+            "org": "BIT",
+            "orgSource": "explicit",
+            "embedding": "Im Team integriert",
+            "interaction": "Servicebezug",
+            "business": "PO 2",
+            "technical": "Tech 2",
+            "operations": "Ops 2",
+            "service": "default-operations",
+            "note": "Seed 20261105 · activity-32 · 60220"
+          },
+          "Wirkungskontrolle / Nutzungsanalyse": {
+            "org": "ART",
+            "orgSource": "explicit",
+            "embedding": "Shared Services",
+            "interaction": "Servicebezug",
+            "business": "PO 2",
+            "technical": "Tech 2",
+            "operations": "Ops 2",
+            "service": "default-audit-trails",
+            "note": "Seed 20261105 · activity-24 · 49410"
+          },
+          "Monitoring und Audit-Trails": {
+            "org": "Noch zu klären",
+            "orgSource": "explicit",
+            "embedding": "Im Team integriert",
+            "interaction": "Servicebezug",
+            "business": "PO 2",
+            "technical": "Tech 2",
+            "operations": "Ops 2",
+            "service": "",
+            "note": "Seed 20261105 · activity-26 · 53597"
+          },
+          "Operations / Incident Management": {
+            "org": "BIT",
+            "orgSource": "explicit",
+            "embedding": "Leistungserbringer ausserhalb des ART",
+            "interaction": "Befähigung",
+            "business": "PO 2",
+            "technical": "Tech 2",
+            "operations": "Ops 2",
+            "service": "default-deployment",
+            "note": "Seed 20261105 · activity-27 · 69595"
+          },
+          "Dependency Management": {
+            "org": "ART",
+            "orgSource": "explicit",
+            "embedding": "Anderes Team im selben ART",
+            "interaction": "Servicebezug",
+            "business": "PO 2",
+            "technical": "Tech 2",
+            "operations": "Ops 2",
+            "service": "",
+            "note": "Seed 20261105 · activity-28 · 12370"
+          },
+          "Dokumentation und Qualitätsmanagement": {
+            "org": "Nicht erforderlich",
+            "orgSource": "explicit",
+            "embedding": "Im Team integriert",
+            "interaction": "Befähigung",
+            "business": "PO 2",
+            "technical": "Tech 2",
+            "operations": "Ops 2",
+            "service": "",
+            "note": "Seed 20261105 · activity-29 · 18797"
+          }
+        }
+      }
+    },
+    "services": [
+      {
+        "id": "default-integration-tests",
+        "name": "Integration-Tests",
+        "provider": "BIT",
+        "legacyModel": "Shared Service",
+        "embedding": "Shared Services",
+        "interaction": "Noch zu klären"
+      },
+      {
+        "id": "default-deployment",
+        "name": "Deployment",
+        "provider": "ISCeco",
+        "legacyModel": "Shared Service",
+        "embedding": "Shared Services",
+        "interaction": "Noch zu klären"
+      },
+      {
+        "id": "default-monitoring",
+        "name": "Monitoring",
+        "provider": "ISCeco",
+        "legacyModel": "Shared Service",
+        "embedding": "Shared Services",
+        "interaction": "Noch zu klären"
+      },
+      {
+        "id": "default-operations",
+        "name": "Operations",
+        "provider": "ISCeco",
+        "legacyModel": "Shared Service",
+        "embedding": "Shared Services",
+        "interaction": "Noch zu klären"
+      },
+      {
+        "id": "default-audit-trails",
+        "name": "Audit-Trails",
+        "provider": "ISCeco",
+        "legacyModel": "Shared Service",
+        "embedding": "Shared Services",
+        "interaction": "Noch zu klären"
+      }
+    ],
+    "activities": [
+      {
+        "id": "activity-01",
+        "phase": "Funnel",
+        "name": "Bedarfserfassung",
+        "service": "",
+        "type": "Zustandsbezogen",
+        "description": "Die Bedarfserfassung klärt das Anliegen, den erwarteten Nutzen und die Zuständigkeit.",
+        "additionalPhases": []
+      },
+      {
+        "id": "activity-03",
+        "phase": "Analyzing",
+        "name": "Requirements Engineering",
+        "service": "",
+        "type": "Zustandsbezogen",
+        "description": "Anforderungen und Akzeptanzkriterien beschreiben, was das Produkt leisten soll.",
+        "additionalPhases": [
+          "Implementing"
+        ]
+      },
+      {
+        "id": "activity-04",
+        "phase": "Analyzing",
+        "name": "Feature-Planung und -Refinement",
+        "service": "",
+        "type": "Kontinuierlich",
+        "description": "Features werden präzisiert, sinnvoll geschnitten und für die Umsetzung vorbereitet.",
+        "additionalPhases": [
+          "Implementing"
+        ]
+      },
+      {
+        "id": "activity-05",
+        "phase": "Analyzing",
+        "name": "Solution Design",
+        "service": "",
+        "type": "Kontinuierlich",
+        "description": "Das Lösungsdesign zeigt, wie Anforderungen technisch und fachlich umgesetzt werden können.",
+        "additionalPhases": [
+          "Implementing"
+        ]
+      },
+      {
+        "id": "activity-06",
+        "phase": "Analyzing",
+        "name": "Architektur-Alignment",
+        "service": "",
+        "type": "Kontinuierlich",
+        "description": "Die Lösung wird mit der Zielarchitektur und den betroffenen Systemen abgestimmt.",
+        "additionalPhases": [
+          "Implementing"
+        ]
+      },
+      {
+        "id": "activity-07",
+        "phase": "Analyzing",
+        "name": "Security- und Compliance-Anforderungen",
+        "service": "",
+        "type": "Kontinuierlich",
+        "description": "Sicherheits- und Compliance-Vorgaben werden früh geklärt und für die Umsetzung konkretisiert.",
+        "additionalPhases": [
+          "Implementing"
+        ]
+      },
+      {
+        "id": "activity-08",
+        "phase": "Analyzing",
+        "name": "Architekturentscheid / Freigabe",
+        "service": "",
+        "type": "Entscheidung",
+        "description": "Erforderliche Architekturentscheide werden begründet und dokumentiert; eine Freigabe erfolgt nur bei Bedarf.",
+        "additionalPhases": []
+      },
+      {
+        "id": "activity-09",
+        "phase": "Analyzing",
+        "name": "Kapazitäts- und Abhängigkeitsplanung",
+        "service": "",
+        "type": "Kontinuierlich",
+        "description": "Vor der Einplanung werden Kapazitätsbedarf, Abhängigkeiten und erforderliche Lieferzusagen geklärt; bei Änderungen wird die Planung angepasst.",
+        "additionalPhases": [
+          "Implementing"
+        ]
+      },
+      {
+        "id": "activity-10",
+        "phase": "Analyzing",
+        "name": "Test- und Releaseplanung",
+        "service": "",
+        "type": "Kontinuierlich",
+        "description": "Die Planung legt Testumfang, Nachweise und Voraussetzungen für das Release fest.",
+        "additionalPhases": [
+          "Implementing"
+        ]
+      },
+      {
+        "id": "activity-11",
+        "phase": "Implementing",
+        "name": "Entwicklung",
+        "service": "",
+        "type": "Zustandsbezogen",
+        "description": "Die Entwicklung setzt die vereinbarten Anforderungen in funktionsfähige Software um.",
+        "additionalPhases": []
+      },
+      {
+        "id": "activity-12",
+        "phase": "Implementing",
+        "name": "Konfigurationsmanagement",
+        "service": "",
+        "type": "Zustandsbezogen",
+        "description": "Softwarestände und Konfigurationen werden versioniert und nachvollziehbar bereitgestellt.",
+        "additionalPhases": [
+          "Validating",
+          "Deploying & Releasing"
+        ]
+      },
+      {
+        "id": "activity-13",
+        "phase": "Implementing",
+        "name": "Unit-Tests",
+        "service": "",
+        "type": "Zustandsbezogen",
+        "description": "Automatisierte Tests prüfen die korrekte Funktion einzelner Softwarebausteine.",
+        "additionalPhases": []
+      },
+      {
+        "id": "activity-14",
+        "phase": "Implementing",
+        "name": "Funktionale Tests",
+        "service": "",
+        "type": "Kontinuierlich",
+        "description": "Funktionale Tests prüfen früh und fortlaufend, ob die vereinbarten Anforderungen erfüllt sind.",
+        "additionalPhases": [
+          "Validating"
+        ]
+      },
+      {
+        "id": "activity-15",
+        "phase": "Implementing",
+        "name": "Code-Review",
+        "service": "",
+        "type": "Kontinuierlich",
+        "description": "Code-Reviews prüfen Änderungen auf Verständlichkeit, Wartbarkeit und technische Fehler.",
+        "additionalPhases": []
+      },
+      {
+        "id": "activity-30",
+        "phase": "Implementing",
+        "name": "Continuous Integration",
+        "service": "",
+        "type": "Kontinuierlich",
+        "description": "Softwareänderungen werden laufend zusammengeführt und automatisiert auf Fehler geprüft.",
+        "additionalPhases": []
+      },
+      {
+        "id": "activity-16",
+        "phase": "Implementing",
+        "name": "Integrationstests",
+        "service": "",
+        "type": "Kontinuierlich",
+        "description": "Integrationstests prüfen früh das Zusammenspiel von Komponenten und Schnittstellen.",
+        "additionalPhases": [
+          "Validating"
+        ]
+      },
+      {
+        "id": "activity-18",
+        "phase": "Implementing",
+        "name": "Sicherheitstests",
+        "service": "",
+        "type": "Kontinuierlich",
+        "description": "Sicherheitstests decken Schwachstellen auf und prüfen die Einhaltung der Sicherheitsanforderungen.",
+        "additionalPhases": [
+          "Validating"
+        ]
+      },
+      {
+        "id": "activity-19",
+        "phase": "Implementing",
+        "name": "Performance-Tests",
+        "service": "",
+        "type": "Kontinuierlich",
+        "description": "Performance-Tests prüfen Antwortzeiten, Durchsatz und Stabilität unter erwarteter Last.",
+        "additionalPhases": [
+          "Validating"
+        ]
+      },
+      {
+        "id": "activity-17",
+        "phase": "Validating",
+        "name": "End-to-End-Tests",
+        "service": "",
+        "type": "Zustandsbezogen",
+        "description": "End-to-End-Tests weisen nach, dass vollständige Geschäftsabläufe über Systemgrenzen hinweg funktionieren.",
+        "additionalPhases": []
+      },
+      {
+        "id": "activity-20",
+        "phase": "Validating",
+        "name": "Fachliche Abnahme",
+        "service": "",
+        "type": "Entscheidung",
+        "description": "Die fachliche Abnahme bewertet die Erfüllung der Akzeptanzkriterien; ein formaler Entscheid erfolgt bei Bedarf.",
+        "additionalPhases": []
+      },
+      {
+        "id": "activity-21",
+        "phase": "Deploying & Releasing",
+        "name": "Deployment",
+        "service": "",
+        "type": "Kontinuierlich",
+        "description": "Software wird kontrolliert in Entwicklungs-, Test- und Produktionsumgebungen bereitgestellt.",
+        "additionalPhases": [
+          "Implementing",
+          "Validating"
+        ]
+      },
+      {
+        "id": "activity-31",
+        "phase": "Implementing",
+        "name": "Technische Integration",
+        "service": "",
+        "type": "Zustandsbezogen",
+        "description": "Komponenten werden technisch verbunden und in Entwicklungs- und Testumgebungen lauffähig gemacht.",
+        "additionalPhases": []
+      },
+      {
+        "id": "activity-22",
+        "phase": "Deploying & Releasing",
+        "name": "Releasefreigabe",
+        "service": "",
+        "type": "Entscheidung",
+        "description": "Die zuständige Rolle entscheidet gemäss Release-Regeln über die Freigabe zur Nutzung.",
+        "additionalPhases": []
+      },
+      {
+        "id": "activity-23",
+        "phase": "Deploying & Releasing",
+        "name": "Betriebsübergabe",
+        "service": "",
+        "type": "Kontinuierlich",
+        "description": "Die Betriebsübergabe bestätigt die vereinbarten Zuständigkeiten, Betriebsunterlagen und Unterstützung für den laufenden Betrieb.",
+        "additionalPhases": []
+      },
+      {
+        "id": "activity-25",
+        "phase": "Done",
+        "name": "Feature-Abschluss / Lessons Learned",
+        "service": "",
+        "type": "Zustandsbezogen",
+        "description": "Erfüllte Done-Kriterien belegen den Feature-Abschluss; Erkenntnisse fliessen in Verbesserungen ein.",
+        "additionalPhases": []
+      },
+      {
+        "id": "activity-02",
+        "phase": "Übergreifend",
+        "name": "Strategische Einordnung und Priorisierung",
+        "service": "",
+        "type": "Governance",
+        "description": "Die Portfolio-Steuerung ordnet Vorhaben strategisch ein und setzt Prioritäten ausserhalb des Feature-Flows.",
+        "additionalPhases": []
+      },
+      {
+        "id": "activity-32",
+        "phase": "Deploying & Releasing",
+        "name": "Rollback-Bereitschaft prüfen",
+        "service": "",
+        "type": "Zustandsbezogen",
+        "description": "Vor der Freigabe wird nachgewiesen, dass die Rückkehr zu einem definierten Software- und Konfigurationsstand funktioniert.",
+        "additionalPhases": []
+      },
+      {
+        "id": "activity-24",
+        "phase": "Übergreifend",
+        "name": "Wirkungskontrolle / Nutzungsanalyse",
+        "service": "",
+        "type": "Feedback",
+        "description": "Nutzungsdaten und Rückmeldungen zeigen nach dem Release, ob der erwartete Nutzen eintritt.",
+        "additionalPhases": []
+      },
+      {
+        "id": "activity-26",
+        "phase": "Übergreifend",
+        "name": "Monitoring und Audit-Trails",
+        "service": "",
+        "type": "Lifecycle",
+        "description": "Monitoring überwacht den Servicebetrieb; Audit-Trails machen relevante Vorgänge nachvollziehbar.",
+        "additionalPhases": []
+      },
+      {
+        "id": "activity-27",
+        "phase": "Übergreifend",
+        "name": "Operations / Incident Management",
+        "service": "",
+        "type": "Lifecycle",
+        "description": "Der Servicebetrieb hält Leistungen verfügbar und behebt Störungen; Verbesserungsbedarf fliesst ins ART-Backlog.",
+        "additionalPhases": []
+      },
+      {
+        "id": "activity-28",
+        "phase": "Übergreifend",
+        "name": "Dependency Management",
+        "service": "",
+        "type": "Kontinuierlich",
+        "description": "Abhängigkeiten zwischen Teams und Leistungserbringern werden laufend abgestimmt; Blockaden werden geklärt oder eskaliert.",
+        "additionalPhases": []
+      },
+      {
+        "id": "activity-29",
+        "phase": "Übergreifend",
+        "name": "Dokumentation und Qualitätsmanagement",
+        "service": "",
+        "type": "Kontinuierlich",
+        "description": "Dokumentation und Qualitätsnachweise werden während der Arbeit erstellt und aktuell gehalten.",
+        "additionalPhases": []
+      }
+    ],
+    "policies": [
+      {
+        "name": "Funnel",
+        "exit": "Bedarf und Nutzen geklärt",
+        "wip": "",
+        "type": "Übergang"
+      },
+      {
+        "name": "Analyzing",
+        "exit": "Akzeptanzkriterien und LE-Abhängigkeiten dokumentiert",
+        "wip": "",
+        "type": "Übergang"
+      },
+      {
+        "name": "Backlog",
+        "exit": "Priorisiert und zur Umsetzung ausgewählt; erforderliche Zusagen sind geklärt",
+        "wip": "",
+        "description": "Warteschlange für vorbereitete Arbeit; keine aktive Bearbeitung.",
+        "type": "Übergang"
+      },
+      {
+        "name": "Implementing",
+        "exit": "Build und frühe Testnachweise vorhanden",
+        "wip": "",
+        "type": "Übergang"
+      },
+      {
+        "name": "Validating",
+        "exit": "Integration, Security und E2E nachgewiesen",
+        "wip": "",
+        "type": "Übergang"
+      },
+      {
+        "name": "Deploying & Releasing",
+        "exit": "Freigabe, Rollback und Betriebsbereitschaft geklärt",
+        "wip": "",
+        "type": "Übergang"
+      },
+      {
+        "name": "Done",
+        "exit": "Vereinbarte Done-Kriterien erfüllt; Wirkungsmessung erfolgt nachgelagert",
+        "wip": "",
+        "type": "Abschluss"
+      }
+    ],
+    "product": "load-product-0001",
+    "team": "load-team-001",
+    "providers": [
+      "ART",
+      "ISCeco",
+      "BIT"
+    ],
+    "updated": "2026-11-05T11:45:25.082Z",
+    "flowSchema": "seven-states-v1",
+    "methodVersion": "3.10.0",
+    "migrations": {
+      "activityCatalog3110": true,
+      "embeddingKinds3141": true,
+      "policyCompletionType3140": true
+    },
+    "embeddingKinds": {
+      "Im Team integriert": "embedded",
+      "Anderes Team im selben ART": "art-team",
+      "Shared Services": "shared",
+      "Leistungserbringer ausserhalb des ART": "outside"
+    },
+    "designCriteria": [
+      {
+        "id": "design-crossfunctional",
+        "name": "Crossfunktionale Teams",
+        "description": "Teams sollten aus Mitgliedern mit unterschiedlichen Fähigkeiten und Kompetenzen bestehen, um alle erforderlichen Aspekte eines Produktes abzudecken. Dies ermöglicht eine ganzheitliche Herangehensweise und reduziert externe Abhängigkeiten."
+      },
+      {
+        "id": "design-self-organisation",
+        "name": "Selbstorganisation",
+        "description": "Teams sollten befähigt sein, ihre eigenen Arbeitsprozesse zu gestalten und Entscheidungen autonom zu treffen. Dies fördert Engagement, Motivation und Verantwortlichkeit innerhalb des Teams."
+      },
+      {
+        "id": "design-customer-value",
+        "name": "Fokus auf Kundenwert",
+        "description": "Alle Aktivitäten sollten darauf ausgerichtet sein, kontinuierlich Kundenwert zu liefern. Teams sollten die Bedürfnisse und Anforderungen ihrer Kunden verstehen und darauf abgestimmte Produkte oder Services entwickeln."
+      },
+      {
+        "id": "design-team-size",
+        "name": "Team-Grösse",
+        "description": "Die Teamgrösse sollte klein genug sein, um effektive Kommunikation und Zusammenarbeit zu ermöglichen, aber gross genug, um die erforderlichen Fähigkeiten und Kompetenzen abzudecken. Als hier vorgegebener Orientierungswert gelten 5–9 Mitglieder."
+      },
+      {
+        "id": "design-e2e",
+        "name": "E2E-Verantwortung",
+        "description": "Teams sind für die End-to-End-Entwicklung von Produkten verantwortlich. Dies umfasst typischerweise Requirements Engineering, Design, Entwicklung, Testen, Integration und Betrieb (DevSecOps)."
+      },
+      {
+        "id": "design-all-in-one",
+        "name": "All-in-One (Markt, Produkt & Engineering)",
+        "description": "Wenn Marktsicht, Produkte und Systeme End-to-End in der Verantwortung agiler Teams liegen, entwickeln die Teammitglieder ein gemeinsames Verständnis der Ziele und Anforderungen des Produkts. Die klare Zuordnung von Produkten und Systemen zu einem Team stärkt Engagement und Identifikation mit dem Produkterfolg."
+      },
+      {
+        "id": "design-cross-assignments",
+        "name": "Querbeauftragungen",
+        "description": "Externe Abhängigkeiten reduzieren: nur so viel Querbeauftragung wie sinnvoll und nötig."
+      }
+    ],
+    "teamDesignAssessments": {},
+    "embeddings": [
+      "Im Team integriert",
+      "Anderes Team im selben ART",
+      "Shared Services",
+      "Leistungserbringer ausserhalb des ART"
+    ],
+    "interactions": [
+      "Gemeinsame Erarbeitung",
+      "Servicebezug",
+      "Befähigung"
+    ],
+    "legacyModels": [
+      "Embedded",
+      "Kooperation",
+      "Shared Service",
+      "Service Interface"
+    ],
+    "operatingModelVersion": "3.16",
+    "teamDesignCriteria": {
+      "load-team-001": [
+        {
+          "id": "design-crossfunctional",
+          "name": "Crossfunktionale Teams",
+          "description": "Browserprüfung 20261105: Dieses Team weist seine benötigten Fähigkeiten nach.",
+          "assessmentStatus": "Erfüllt",
+          "fulfilled": true,
+          "note": "",
+          "needsReview": false,
+          "assessedAt": "2026-11-05T11:43:48.066Z"
+        },
+        {
+          "id": "design-self-organisation",
+          "name": "Selbstorganisation",
+          "description": "Teams sollten befähigt sein, ihre eigenen Arbeitsprozesse zu gestalten und Entscheidungen autonom zu treffen. Dies fördert Engagement, Motivation und Verantwortlichkeit innerhalb des Teams.",
+          "assessmentStatus": "Nicht erfüllt",
+          "fulfilled": false,
+          "note": "",
+          "needsReview": false,
+          "assessedAt": "2026-11-05T11:43:13.151Z"
+        },
+        {
+          "id": "design-customer-value",
+          "name": "Fokus auf Kundenwert",
+          "description": "Alle Aktivitäten sollten darauf ausgerichtet sein, kontinuierlich Kundenwert zu liefern. Teams sollten die Bedürfnisse und Anforderungen ihrer Kunden verstehen und darauf abgestimmte Produkte oder Services entwickeln.",
+          "assessmentStatus": "Nicht beurteilt",
+          "fulfilled": false,
+          "note": "",
+          "needsReview": false,
+          "assessedAt": "2026-11-05T11:43:13.151Z"
+        },
+        {
+          "id": "design-team-size",
+          "name": "Team-Grösse",
+          "description": "Die Teamgrösse sollte klein genug sein, um effektive Kommunikation und Zusammenarbeit zu ermöglichen, aber gross genug, um die erforderlichen Fähigkeiten und Kompetenzen abzudecken. Als hier vorgegebener Orientierungswert gelten 5–9 Mitglieder.",
+          "assessmentStatus": "Nicht beurteilt",
+          "fulfilled": false,
+          "note": "",
+          "needsReview": false,
+          "assessedAt": "2026-11-05T11:43:13.152Z"
+        },
+        {
+          "id": "design-e2e",
+          "name": "E2E-Verantwortung",
+          "description": "Teams sind für die End-to-End-Entwicklung von Produkten verantwortlich. Dies umfasst typischerweise Requirements Engineering, Design, Entwicklung, Testen, Integration und Betrieb (DevSecOps).",
+          "assessmentStatus": "Erfüllt",
+          "fulfilled": true,
+          "note": "",
+          "needsReview": false,
+          "assessedAt": "2026-11-05T11:43:13.153Z"
+        },
+        {
+          "id": "design-all-in-one",
+          "name": "All-in-One (Markt, Produkt & Engineering)",
+          "description": "Wenn Marktsicht, Produkte und Systeme End-to-End in der Verantwortung agiler Teams liegen, entwickeln die Teammitglieder ein gemeinsames Verständnis der Ziele und Anforderungen des Produkts. Die klare Zuordnung von Produkten und Systemen zu einem Team stärkt Engagement und Identifikation mit dem Produkterfolg.",
+          "assessmentStatus": "Erfüllt",
+          "fulfilled": true,
+          "note": "",
+          "needsReview": false,
+          "assessedAt": "2026-11-05T11:43:13.154Z"
+        },
+        {
+          "id": "design-cross-assignments",
+          "name": "Querbeauftragungen",
+          "description": "Externe Abhängigkeiten reduzieren: nur so viel Querbeauftragung wie sinnvoll und nötig.",
+          "assessmentStatus": "Nicht beurteilt",
+          "fulfilled": false,
+          "note": "",
+          "needsReview": false,
+          "assessedAt": "2026-11-05T11:43:13.155Z"
+        }
+      ],
+      "load-team-002": [
+        {
+          "id": "design-crossfunctional",
+          "name": "Crossfunktionale Teams",
+          "description": "Browserprüfung 20261105: Dieses Team weist seine benötigten Fähigkeiten nach.",
+          "assessmentStatus": "Erfüllt",
+          "fulfilled": true,
+          "note": "",
+          "needsReview": false,
+          "assessedAt": "2026-11-05T11:43:48.066Z"
+        },
+        {
+          "id": "design-self-organisation",
+          "name": "Selbstorganisation",
+          "description": "Teams sollten befähigt sein, ihre eigenen Arbeitsprozesse zu gestalten und Entscheidungen autonom zu treffen. Dies fördert Engagement, Motivation und Verantwortlichkeit innerhalb des Teams.",
+          "assessmentStatus": "Nicht erfüllt",
+          "fulfilled": false,
+          "note": "",
+          "needsReview": false,
+          "assessedAt": "2026-11-05T11:43:13.151Z"
+        },
+        {
+          "id": "design-customer-value",
+          "name": "Fokus auf Kundenwert",
+          "description": "Alle Aktivitäten sollten darauf ausgerichtet sein, kontinuierlich Kundenwert zu liefern. Teams sollten die Bedürfnisse und Anforderungen ihrer Kunden verstehen und darauf abgestimmte Produkte oder Services entwickeln.",
+          "assessmentStatus": "Nicht beurteilt",
+          "fulfilled": false,
+          "note": "",
+          "needsReview": false,
+          "assessedAt": "2026-11-05T11:43:13.151Z"
+        },
+        {
+          "id": "design-team-size",
+          "name": "Team-Grösse",
+          "description": "Die Teamgrösse sollte klein genug sein, um effektive Kommunikation und Zusammenarbeit zu ermöglichen, aber gross genug, um die erforderlichen Fähigkeiten und Kompetenzen abzudecken. Als hier vorgegebener Orientierungswert gelten 5–9 Mitglieder.",
+          "assessmentStatus": "Nicht beurteilt",
+          "fulfilled": false,
+          "note": "",
+          "needsReview": false,
+          "assessedAt": "2026-11-05T11:43:13.152Z"
+        },
+        {
+          "id": "design-e2e",
+          "name": "E2E-Verantwortung",
+          "description": "Teams sind für die End-to-End-Entwicklung von Produkten verantwortlich. Dies umfasst typischerweise Requirements Engineering, Design, Entwicklung, Testen, Integration und Betrieb (DevSecOps).",
+          "assessmentStatus": "Erfüllt",
+          "fulfilled": true,
+          "note": "",
+          "needsReview": false,
+          "assessedAt": "2026-11-05T11:43:13.153Z"
+        },
+        {
+          "id": "design-all-in-one",
+          "name": "All-in-One (Markt, Produkt & Engineering)",
+          "description": "Wenn Marktsicht, Produkte und Systeme End-to-End in der Verantwortung agiler Teams liegen, entwickeln die Teammitglieder ein gemeinsames Verständnis der Ziele und Anforderungen des Produkts. Die klare Zuordnung von Produkten und Systemen zu einem Team stärkt Engagement und Identifikation mit dem Produkterfolg.",
+          "assessmentStatus": "Erfüllt",
+          "fulfilled": true,
+          "note": "",
+          "needsReview": false,
+          "assessedAt": "2026-11-05T11:43:13.154Z"
+        },
+        {
+          "id": "design-cross-assignments",
+          "name": "Querbeauftragungen",
+          "description": "Externe Abhängigkeiten reduzieren: nur so viel Querbeauftragung wie sinnvoll und nötig.",
+          "assessmentStatus": "Nicht beurteilt",
+          "fulfilled": false,
+          "note": "",
+          "needsReview": false,
+          "assessedAt": "2026-11-05T11:43:13.155Z"
+        }
+      ]
+    },
+    "flowCriteria": {
+      "version": 1,
+      "commonDoD": [
+        {
+          "id": "dod-acceptance",
+          "type": "DoD",
+          "description": "Die vereinbarten Akzeptanzkriterien sind erfüllt; der Product Owner hat das Ergebnis anhand der Nachweise akzeptiert.",
+          "owner": "Product Owner / Team",
+          "evidence": "Akzeptanznachweis am Backlog-Eintrag"
+        },
+        {
+          "id": "dod-integration",
+          "type": "DoD",
+          "description": "Änderungen sind geprüft, versioniert und in den gemeinsamen Stand integriert; ein reproduzierbares, auslieferbares Ergebnis liegt vor.",
+          "owner": "Team",
+          "evidence": "Review, erfolgreicher Build und versioniertes Artefakt"
+        },
+        {
+          "id": "dod-tests",
+          "type": "DoD",
+          "description": "Relevante automatisierte Tests und erforderliche ergänzende Prüfungen sind erfolgreich; es bestehen keine Fehler, die der vereinbarten DoD entgegenstehen.",
+          "owner": "Team",
+          "evidence": "Test- und Regressionsnachweise einschliesslich betroffener Schnittstellen"
+        },
+        {
+          "id": "dod-quality",
+          "type": "DoD",
+          "description": "Anwendbare Anforderungen an Security, Datenschutz, Barrierefreiheit, Performance und Resilienz sind nachgewiesen.",
+          "owner": "Team / zuständige Fachrollen",
+          "evidence": "Prüfresultate gemäss vereinbartem Schutz- und Qualitätsbedarf"
+        },
+        {
+          "id": "dod-docs",
+          "type": "DoD",
+          "description": "Betroffene Dokumentation und Änderungsinformationen sind aktuell; bei Daten- oder Schnittstellenänderungen sind Kompatibilität und Datenerhalt geprüft.",
+          "owner": "Team",
+          "evidence": "Aktuelle Dokumentation sowie erforderliche Migrations- und Kompatibilitätstests"
+        }
+      ],
+      "rules": {
+        "Funnel": {
+          "useDoD": false,
+          "criteria": [
+            {
+              "id": "intake",
+              "type": "Aufnahme",
+              "description": "Bedarf, erwarteter Nutzen und Zuständigkeit für die Analyse sind geklärt.",
+              "owner": "Product Management / Product Owner",
+              "evidence": "Dokumentierter Bedarf mit Nutzen und zuständiger Person"
+            }
+          ]
+        },
+        "Analyzing": {
+          "useDoD": false,
+          "criteria": [
+            {
+              "id": "ac-behavior",
+              "type": "AC",
+              "description": "Das erwartete Verhalten und Ergebnis aus Nutzersicht sind je Feature oder Story konkret beschrieben.",
+              "owner": "Product Owner / Team",
+              "evidence": "Konkrete Beispiele; bei Bedarf Gegeben–Wenn–Dann"
+            },
+            {
+              "id": "ac-boundaries",
+              "type": "AC",
+              "description": "Relevante Fehlerfälle, Grenzwerte und Berechtigungen sind mit eindeutig erwartetem Verhalten beschrieben.",
+              "owner": "Product Owner / Team",
+              "evidence": "Positive, negative und Grenzfall-Szenarien"
+            },
+            {
+              "id": "ac-quality",
+              "type": "AC",
+              "description": "Spezifische Qualitätsanforderungen sind mit messbaren Zielwerten und Prüfbedingungen festgelegt.",
+              "owner": "Product Owner / Team / Fachrollen",
+              "evidence": "Anwendbare Messwerte, etwa Antwortzeit oder Wiederanlaufziel"
+            },
+            {
+              "id": "ac-proof",
+              "type": "AC",
+              "description": "Für jedes Akzeptanzkriterium ist festgelegt, wie und mit welchen Daten das Ergebnis überprüft oder demonstriert wird.",
+              "owner": "Product Owner / Team",
+              "evidence": "Zugeordnete Akzeptanztests und Demo-Szenarien"
+            },
+            {
+              "id": "impact",
+              "type": "Wirkung",
+              "description": "Zielgrösse, Messverantwortung und Messzeitpunkt sind festgelegt.",
+              "owner": "Product Management / Product Owner",
+              "evidence": "Vereinbarte Wirkungshypothese und Messplan"
+            }
+          ]
+        },
+        "Backlog": {
+          "useDoD": false,
+          "criteria": [
+            {
+              "id": "dor-value",
+              "type": "DoR",
+              "description": "Nutzen, Zielgruppe und Umfang sind verstanden; der Bezug zum Produkt- oder Feature-Ziel ist geklärt.",
+              "owner": "Product Owner / Team",
+              "evidence": "Backlog-Eintrag mit Ziel, Nutzen und Abgrenzung"
+            },
+            {
+              "id": "dor-ac",
+              "type": "DoR",
+              "description": "Akzeptanzkriterien sind verständlich, überprüfbar und mit Product Owner und Team abgestimmt.",
+              "owner": "Product Owner / Team",
+              "evidence": "Vereinbarte AC mit Beispielen und Prüfansatz"
+            },
+            {
+              "id": "dor-small",
+              "type": "DoR",
+              "description": "Das Team hat den Aufwand eingeschätzt; Stories sind klein genug für eine Iteration. Grössere Features sind in umsetzbare Stories zerlegt.",
+              "owner": "Team",
+              "evidence": "Teameinschätzung und zugeschnittene Stories"
+            },
+            {
+              "id": "dor-dependencies",
+              "type": "DoR",
+              "description": "Abhängigkeiten, Architektur- und Qualitätsrisiken sind beurteilt; blockierende Fragen sind geklärt oder mit tragfähigem Vorgehen adressiert.",
+              "owner": "Team / Architektur / beteiligte LE",
+              "evidence": "Abhängigkeiten, Risikoeinschätzung und erforderliche Zusagen"
+            },
+            {
+              "id": "dor-capacity",
+              "type": "DoR",
+              "description": "Priorität, verantwortliche Rollen, benötigte Fähigkeiten und verfügbare Testmittel sind geklärt; das Team kann die Umsetzung beginnen.",
+              "owner": "Product Owner / Team",
+              "evidence": "Priorisiertes Backlog und abgestimmte Lieferbeiträge"
+            }
+          ]
+        },
+        "Implementing": {
+          "useDoD": true,
+          "criteria": [
+            {
+              "id": "flow",
+              "type": "Flow-Steuerung",
+              "description": "WIP begrenzen und Blockaden mit zuständiger Rolle und Eskalationsweg bearbeiten.",
+              "owner": "Team",
+              "evidence": "Vereinbartes WIP-Limit und Eskalationsweg"
+            }
+          ]
+        },
+        "Validating": {
+          "useDoD": true,
+          "criteria": [
+            {
+              "id": "validate-ac",
+              "type": "AC",
+              "description": "Fachliche Akzeptanzkriterien am integrierten Ergebnis nachgewiesen.",
+              "owner": "Product Owner / Team",
+              "evidence": "Akzeptanz- und Integrationsnachweise"
+            }
+          ]
+        },
+        "Deploying & Releasing": {
+          "useDoD": false,
+          "criteria": [
+            {
+              "id": "release",
+              "type": "Release / Betrieb",
+              "description": "Deployment, Monitoring, Support und Rollback vorbereitet; erforderliche Freigaben liegen vor.",
+              "owner": "Release- und Betriebsverantwortliche",
+              "evidence": "Release- und Betriebsbereitschaftsnachweis"
+            },
+            {
+              "id": "handover",
+              "type": "Schnittstelle",
+              "description": "Lieferobjekt, empfangende Rolle, Übergabekriterien und Reaktionszeit sind vereinbart.",
+              "owner": "Team / beteiligte Leistungserbringer",
+              "evidence": "Schnittstellenvereinbarung und Übergabenachweis"
+            }
+          ]
+        },
+        "Done": {
+          "useDoD": true,
+          "criteria": [
+            {
+              "id": "outcome",
+              "type": "Wirkung",
+              "description": "Wirkungsmessung nach Auslieferung zum vereinbarten Zeitpunkt durchführen; Done allein bestätigt keine Wirkung.",
+              "owner": "Product Management / Product Owner",
+              "evidence": "Messresultat oder terminierter Messauftrag"
+            }
+          ]
+        }
+      },
+      "teams": {},
+      "standardRevision": 2,
+      "profiles": {
+        "load-team-001": {
+          "phaseGates": {
+            "Funnel": [
+              {
+                "id": "entry-0",
+                "type": "Eintritt",
+                "description": "Ein Anliegen mit betroffenen Nutzern und einer zuständigen Person liegt vor.",
+                "owner": "Product Management / Product Owner",
+                "evidence": "Bedarfseintrag mit Nutzern und zuständiger Person"
+              },
+              {
+                "id": "exit-0",
+                "type": "Übergang",
+                "description": "Bedarf und erwarteter Nutzen sind beschrieben; Analyseverantwortung, Priorität und notwendige Ansprechpartner sind geklärt.",
+                "owner": "Product Management / Product Owner",
+                "evidence": "Bedarfseintrag und abgestimmter Analyseauftrag"
+              }
+            ],
+            "Analyzing": [
+              {
+                "id": "entry-1",
+                "type": "Eintritt",
+                "description": "Der Bedarf ist für die Analyse priorisiert; die zuständigen Fach- und Technikrollen sind verfügbar.",
+                "owner": "Product Owner / Team / Architektur",
+                "evidence": "Priorisierter Analyseauftrag und benannte Fach- und Technikrollen"
+              },
+              {
+                "id": "exit-1",
+                "type": "Übergang",
+                "description": "Umfang und Lösungsansatz sind abgegrenzt; AC sind formuliert und wesentliche Risiken, Architekturfragen sowie Abhängigkeiten beurteilt.",
+                "owner": "Product Owner / Team / Architektur",
+                "evidence": "Analyseergebnis mit AC und Risikoeinschätzung"
+              }
+            ],
+            "Backlog": [
+              {
+                "id": "entry-2",
+                "type": "Eintritt",
+                "description": "Ein ausreichend analysiertes Feature mit Nutzen, Umfang und Abhängigkeiten liegt vor.",
+                "owner": "Product Owner / Team",
+                "evidence": "Analyseergebnis mit Nutzen, Umfang und Abhängigkeiten"
+              },
+              {
+                "id": "exit-2",
+                "type": "Übergang",
+                "description": "Die Arbeit ist priorisiert und erfüllt die vereinbarte Team-DoR; Stories sind ausreichend klein und erforderliche Lieferzusagen liegen vor.",
+                "owner": "Product Owner / Team",
+                "evidence": "Priorisiertes Backlog und Bereitschaftsentscheidung"
+              }
+            ],
+            "Implementing": [
+              {
+                "id": "entry-3",
+                "type": "Eintritt",
+                "description": "Das Team hat die Arbeit unter Beachtung seiner DoR und verfügbaren Kapazität zur Umsetzung ausgewählt.",
+                "owner": "Team",
+                "evidence": "Bereitschaftsentscheidung gemäss Team-DoR und verfügbare Kapazität"
+              },
+              {
+                "id": "exit-3",
+                "type": "Übergang",
+                "description": "Änderungen sind geprüft und integriert; Build und relevante frühe Tests sind erfolgreich. Das Ergebnis steht für die integrierte Validierung bereit.",
+                "owner": "Team",
+                "evidence": "Review-, Build- und Testnachweise"
+              }
+            ],
+            "Validating": [
+              {
+                "id": "entry-4",
+                "type": "Eintritt",
+                "description": "Ein integriertes, prüfbares Ergebnis sowie vereinbarte Testdaten und Prüfumgebung sind verfügbar.",
+                "owner": "Product Owner / Team / Fachrollen",
+                "evidence": "Integriertes Artefakt sowie verfügbare Testdaten und Prüfumgebung"
+              },
+              {
+                "id": "exit-4",
+                "type": "Übergang",
+                "description": "AC und relevante Qualitätsanforderungen sind nachgewiesen; Fehler sind nach vereinbarten Regeln behoben oder zulässig behandelt.",
+                "owner": "Product Owner / Team / Fachrollen",
+                "evidence": "Akzeptanz-, Integrations- und Qualitätsnachweise"
+              }
+            ],
+            "Deploying & Releasing": [
+              {
+                "id": "entry-5",
+                "type": "Eintritt",
+                "description": "Das validierte Ergebnis und die benötigten Release- und Betriebsinformationen liegen vor.",
+                "owner": "Release- und Betriebsverantwortliche / Team",
+                "evidence": "Validierungsnachweis und vorbereitete Release- und Betriebsinformationen"
+              },
+              {
+                "id": "exit-5",
+                "type": "Übergang",
+                "description": "Deployment und Rollback sind vorbereitet und erforderliche Prüfungen erfolgt; Monitoring, Support und notwendige Freigaben sind geklärt.",
+                "owner": "Release- und Betriebsverantwortliche / Team",
+                "evidence": "Release- und Betriebsbereitschaftsnachweis"
+              }
+            ],
+            "Done": [
+              {
+                "id": "entry-6",
+                "type": "Eintritt",
+                "description": "Die vereinbarte Team-DoD ist erfüllt; erforderliche Auslieferungs- und Übergabeschritte sind nachgewiesen.",
+                "owner": "Product Owner / Team / Product Management",
+                "evidence": "Erfüllte Team-DoD und Nachweise zur Auslieferung / Übergabe"
+              },
+              {
+                "id": "exit-6",
+                "type": "Abschluss",
+                "description": "Das Ergebnis ist abgeschlossen und akzeptiert; Dokumentation und Nachweise sind vollständig. Für die spätere Wirkungsmessung sind Verantwortung und Termin festgelegt.",
+                "owner": "Product Owner / Team / Product Management",
+                "evidence": "Abschlussnachweis und terminierter Messauftrag"
+              }
+            ]
+          },
+          "commonDoR": [
+            {
+              "id": "dor-value",
+              "type": "DoR",
+              "description": "Nutzen, Zielgruppe und Umfang sind verstanden; der Bezug zum Produkt- oder Feature-Ziel ist geklärt.",
+              "owner": "Product Owner / Team",
+              "evidence": "Backlog-Eintrag mit Ziel, Nutzen und Abgrenzung"
+            },
+            {
+              "id": "dor-ac",
+              "type": "DoR",
+              "description": "Akzeptanzkriterien sind verständlich, überprüfbar und mit Product Owner und Team abgestimmt.",
+              "owner": "Product Owner / Team",
+              "evidence": "Vereinbarte AC mit Beispielen und Prüfansatz"
+            },
+            {
+              "id": "dor-small",
+              "type": "DoR",
+              "description": "Das Team hat den Aufwand eingeschätzt; Stories sind klein genug für eine Iteration. Grössere Features sind in umsetzbare Stories zerlegt.",
+              "owner": "Team",
+              "evidence": "Teameinschätzung und zugeschnittene Stories"
+            },
+            {
+              "id": "dor-dependencies",
+              "type": "DoR",
+              "description": "Abhängigkeiten, Architektur- und Qualitätsrisiken sind beurteilt; blockierende Fragen sind geklärt oder mit tragfähigem Vorgehen adressiert.",
+              "owner": "Team / Architektur / beteiligte LE",
+              "evidence": "Abhängigkeiten, Risikoeinschätzung und erforderliche Zusagen"
+            },
+            {
+              "id": "dor-capacity",
+              "type": "DoR",
+              "description": "Priorität, verantwortliche Rollen, benötigte Fähigkeiten und verfügbare Testmittel sind geklärt; das Team kann die Umsetzung beginnen.",
+              "owner": "Product Owner / Team",
+              "evidence": "Priorisiertes Backlog und abgestimmte Lieferbeiträge"
+            }
+          ],
+          "commonDoD": [
+            {
+              "id": "dod-acceptance",
+              "type": "DoD",
+              "description": "Die vereinbarten Akzeptanzkriterien sind erfüllt; der Product Owner hat das Ergebnis anhand der Nachweise akzeptiert.",
+              "owner": "Product Owner / Team",
+              "evidence": "Akzeptanznachweis am Backlog-Eintrag"
+            },
+            {
+              "id": "dod-integration",
+              "type": "DoD",
+              "description": "Änderungen sind geprüft, versioniert und in den gemeinsamen Stand integriert; ein reproduzierbares, auslieferbares Ergebnis liegt vor.",
+              "owner": "Team",
+              "evidence": "Review, erfolgreicher Build und versioniertes Artefakt"
+            },
+            {
+              "id": "dod-tests",
+              "type": "DoD",
+              "description": "Relevante automatisierte Tests und erforderliche ergänzende Prüfungen sind erfolgreich; es bestehen keine Fehler, die der vereinbarten DoD entgegenstehen.",
+              "owner": "Team",
+              "evidence": "Test- und Regressionsnachweise einschliesslich betroffener Schnittstellen"
+            },
+            {
+              "id": "dod-quality",
+              "type": "DoD",
+              "description": "Anwendbare Anforderungen an Security, Datenschutz, Barrierefreiheit, Performance und Resilienz sind nachgewiesen.",
+              "owner": "Team / zuständige Fachrollen",
+              "evidence": "Prüfresultate gemäss vereinbartem Schutz- und Qualitätsbedarf"
+            },
+            {
+              "id": "dod-docs",
+              "type": "DoD",
+              "description": "Betroffene Dokumentation und Änderungsinformationen sind aktuell; bei Daten- oder Schnittstellenänderungen sind Kompatibilität und Datenerhalt geprüft.",
+              "owner": "Team",
+              "evidence": "Aktuelle Dokumentation sowie erforderliche Migrations- und Kompatibilitätstests"
+            }
+          ],
+          "rules": {
+            "Funnel": {
+              "useDoD": false,
+              "criteria": [
+                {
+                  "id": "intake",
+                  "type": "Aufnahme",
+                  "description": "Bedarf, erwarteter Nutzen und Zuständigkeit für die Analyse sind geklärt.",
+                  "owner": "Product Management / Product Owner",
+                  "evidence": "Dokumentierter Bedarf mit Nutzen und zuständiger Person"
+                }
+              ]
+            },
+            "Analyzing": {
+              "useDoD": false,
+              "criteria": [
+                {
+                  "id": "ac-behavior",
+                  "type": "AC",
+                  "description": "Das erwartete Verhalten und Ergebnis aus Nutzersicht sind je Feature oder Story konkret beschrieben.",
+                  "owner": "Product Owner / Team",
+                  "evidence": "Konkrete Beispiele; bei Bedarf Gegeben–Wenn–Dann"
+                },
+                {
+                  "id": "ac-boundaries",
+                  "type": "AC",
+                  "description": "Relevante Fehlerfälle, Grenzwerte und Berechtigungen sind mit eindeutig erwartetem Verhalten beschrieben.",
+                  "owner": "Product Owner / Team",
+                  "evidence": "Positive, negative und Grenzfall-Szenarien"
+                },
+                {
+                  "id": "ac-quality",
+                  "type": "AC",
+                  "description": "Spezifische Qualitätsanforderungen sind mit messbaren Zielwerten und Prüfbedingungen festgelegt.",
+                  "owner": "Product Owner / Team / Fachrollen",
+                  "evidence": "Anwendbare Messwerte, etwa Antwortzeit oder Wiederanlaufziel"
+                },
+                {
+                  "id": "ac-proof",
+                  "type": "AC",
+                  "description": "Für jedes Akzeptanzkriterium ist festgelegt, wie und mit welchen Daten das Ergebnis überprüft oder demonstriert wird.",
+                  "owner": "Product Owner / Team",
+                  "evidence": "Zugeordnete Akzeptanztests und Demo-Szenarien"
+                },
+                {
+                  "id": "impact",
+                  "type": "Wirkung",
+                  "description": "Zielgrösse, Messverantwortung und Messzeitpunkt sind festgelegt.",
+                  "owner": "Product Management / Product Owner",
+                  "evidence": "Vereinbarte Wirkungshypothese und Messplan"
+                }
+              ]
+            },
+            "Backlog": {
+              "useDoD": false,
+              "criteria": [
+                {
+                  "id": "dor-value",
+                  "type": "DoR",
+                  "description": "Nutzen, Zielgruppe und Umfang sind verstanden; der Bezug zum Produkt- oder Feature-Ziel ist geklärt.",
+                  "owner": "Product Owner / Team",
+                  "evidence": "Backlog-Eintrag mit Ziel, Nutzen und Abgrenzung"
+                },
+                {
+                  "id": "dor-ac",
+                  "type": "DoR",
+                  "description": "Akzeptanzkriterien sind verständlich, überprüfbar und mit Product Owner und Team abgestimmt.",
+                  "owner": "Product Owner / Team",
+                  "evidence": "Vereinbarte AC mit Beispielen und Prüfansatz"
+                },
+                {
+                  "id": "dor-small",
+                  "type": "DoR",
+                  "description": "Das Team hat den Aufwand eingeschätzt; Stories sind klein genug für eine Iteration. Grössere Features sind in umsetzbare Stories zerlegt.",
+                  "owner": "Team",
+                  "evidence": "Teameinschätzung und zugeschnittene Stories"
+                },
+                {
+                  "id": "dor-dependencies",
+                  "type": "DoR",
+                  "description": "Abhängigkeiten, Architektur- und Qualitätsrisiken sind beurteilt; blockierende Fragen sind geklärt oder mit tragfähigem Vorgehen adressiert.",
+                  "owner": "Team / Architektur / beteiligte LE",
+                  "evidence": "Abhängigkeiten, Risikoeinschätzung und erforderliche Zusagen"
+                },
+                {
+                  "id": "dor-capacity",
+                  "type": "DoR",
+                  "description": "Priorität, verantwortliche Rollen, benötigte Fähigkeiten und verfügbare Testmittel sind geklärt; das Team kann die Umsetzung beginnen.",
+                  "owner": "Product Owner / Team",
+                  "evidence": "Priorisiertes Backlog und abgestimmte Lieferbeiträge"
+                }
+              ]
+            },
+            "Implementing": {
+              "useDoD": true,
+              "criteria": [
+                {
+                  "id": "flow",
+                  "type": "Flow-Steuerung",
+                  "description": "WIP begrenzen und Blockaden mit zuständiger Rolle und Eskalationsweg bearbeiten.",
+                  "owner": "Team",
+                  "evidence": "Vereinbartes WIP-Limit und Eskalationsweg"
+                }
+              ]
+            },
+            "Validating": {
+              "useDoD": true,
+              "criteria": [
+                {
+                  "id": "validate-ac",
+                  "type": "AC",
+                  "description": "Fachliche Akzeptanzkriterien am integrierten Ergebnis nachgewiesen.",
+                  "owner": "Product Owner / Team",
+                  "evidence": "Akzeptanz- und Integrationsnachweise"
+                }
+              ]
+            },
+            "Deploying & Releasing": {
+              "useDoD": false,
+              "criteria": [
+                {
+                  "id": "release",
+                  "type": "Release / Betrieb",
+                  "description": "Deployment, Monitoring, Support und Rollback vorbereitet; erforderliche Freigaben liegen vor.",
+                  "owner": "Release- und Betriebsverantwortliche",
+                  "evidence": "Release- und Betriebsbereitschaftsnachweis"
+                },
+                {
+                  "id": "handover",
+                  "type": "Schnittstelle",
+                  "description": "Lieferobjekt, empfangende Rolle, Übergabekriterien und Reaktionszeit sind vereinbart.",
+                  "owner": "Team / beteiligte Leistungserbringer",
+                  "evidence": "Schnittstellenvereinbarung und Übergabenachweis"
+                }
+              ]
+            },
+            "Done": {
+              "useDoD": true,
+              "criteria": [
+                {
+                  "id": "outcome",
+                  "type": "Wirkung",
+                  "description": "Wirkungsmessung nach Auslieferung zum vereinbarten Zeitpunkt durchführen; Done allein bestätigt keine Wirkung.",
+                  "owner": "Product Management / Product Owner",
+                  "evidence": "Messresultat oder terminierter Messauftrag"
+                }
+              ]
+            }
+          }
+        },
+        "load-team-002": {
+          "phaseGates": {
+            "Funnel": [
+              {
+                "id": "entry-0",
+                "type": "Eintritt",
+                "description": "Ein Anliegen mit betroffenen Nutzern und einer zuständigen Person liegt vor.",
+                "owner": "Product Management / Product Owner",
+                "evidence": "Bedarfseintrag mit Nutzern und zuständiger Person"
+              },
+              {
+                "id": "exit-0",
+                "type": "Übergang",
+                "description": "Bedarf und erwarteter Nutzen sind beschrieben; Analyseverantwortung, Priorität und notwendige Ansprechpartner sind geklärt.",
+                "owner": "Product Management / Product Owner",
+                "evidence": "Bedarfseintrag und abgestimmter Analyseauftrag"
+              }
+            ],
+            "Analyzing": [
+              {
+                "id": "entry-1",
+                "type": "Eintritt",
+                "description": "Der Bedarf ist für die Analyse priorisiert; die zuständigen Fach- und Technikrollen sind verfügbar.",
+                "owner": "Product Owner / Team / Architektur",
+                "evidence": "Priorisierter Analyseauftrag und benannte Fach- und Technikrollen"
+              },
+              {
+                "id": "exit-1",
+                "type": "Übergang",
+                "description": "Umfang und Lösungsansatz sind abgegrenzt; AC sind formuliert und wesentliche Risiken, Architekturfragen sowie Abhängigkeiten beurteilt.",
+                "owner": "Product Owner / Team / Architektur",
+                "evidence": "Analyseergebnis mit AC und Risikoeinschätzung"
+              }
+            ],
+            "Backlog": [
+              {
+                "id": "entry-2",
+                "type": "Eintritt",
+                "description": "Ein ausreichend analysiertes Feature mit Nutzen, Umfang und Abhängigkeiten liegt vor.",
+                "owner": "Product Owner / Team",
+                "evidence": "Analyseergebnis mit Nutzen, Umfang und Abhängigkeiten"
+              },
+              {
+                "id": "exit-2",
+                "type": "Übergang",
+                "description": "Die Arbeit ist priorisiert und erfüllt die vereinbarte Team-DoR; Stories sind ausreichend klein und erforderliche Lieferzusagen liegen vor.",
+                "owner": "Product Owner / Team",
+                "evidence": "Priorisiertes Backlog und Bereitschaftsentscheidung"
+              }
+            ],
+            "Implementing": [
+              {
+                "id": "entry-3",
+                "type": "Eintritt",
+                "description": "Das Team hat die Arbeit unter Beachtung seiner DoR und verfügbaren Kapazität zur Umsetzung ausgewählt.",
+                "owner": "Team",
+                "evidence": "Bereitschaftsentscheidung gemäss Team-DoR und verfügbare Kapazität"
+              },
+              {
+                "id": "exit-3",
+                "type": "Übergang",
+                "description": "Änderungen sind geprüft und integriert; Build und relevante frühe Tests sind erfolgreich. Das Ergebnis steht für die integrierte Validierung bereit.",
+                "owner": "Team",
+                "evidence": "Review-, Build- und Testnachweise"
+              }
+            ],
+            "Validating": [
+              {
+                "id": "entry-4",
+                "type": "Eintritt",
+                "description": "Ein integriertes, prüfbares Ergebnis sowie vereinbarte Testdaten und Prüfumgebung sind verfügbar.",
+                "owner": "Product Owner / Team / Fachrollen",
+                "evidence": "Integriertes Artefakt sowie verfügbare Testdaten und Prüfumgebung"
+              },
+              {
+                "id": "exit-4",
+                "type": "Übergang",
+                "description": "AC und relevante Qualitätsanforderungen sind nachgewiesen; Fehler sind nach vereinbarten Regeln behoben oder zulässig behandelt.",
+                "owner": "Product Owner / Team / Fachrollen",
+                "evidence": "Akzeptanz-, Integrations- und Qualitätsnachweise"
+              }
+            ],
+            "Deploying & Releasing": [
+              {
+                "id": "entry-5",
+                "type": "Eintritt",
+                "description": "Das validierte Ergebnis und die benötigten Release- und Betriebsinformationen liegen vor.",
+                "owner": "Release- und Betriebsverantwortliche / Team",
+                "evidence": "Validierungsnachweis und vorbereitete Release- und Betriebsinformationen"
+              },
+              {
+                "id": "exit-5",
+                "type": "Übergang",
+                "description": "Deployment und Rollback sind vorbereitet und erforderliche Prüfungen erfolgt; Monitoring, Support und notwendige Freigaben sind geklärt.",
+                "owner": "Release- und Betriebsverantwortliche / Team",
+                "evidence": "Release- und Betriebsbereitschaftsnachweis"
+              }
+            ],
+            "Done": [
+              {
+                "id": "entry-6",
+                "type": "Eintritt",
+                "description": "Die vereinbarte Team-DoD ist erfüllt; erforderliche Auslieferungs- und Übergabeschritte sind nachgewiesen.",
+                "owner": "Product Owner / Team / Product Management",
+                "evidence": "Erfüllte Team-DoD und Nachweise zur Auslieferung / Übergabe"
+              },
+              {
+                "id": "exit-6",
+                "type": "Abschluss",
+                "description": "Das Ergebnis ist abgeschlossen und akzeptiert; Dokumentation und Nachweise sind vollständig. Für die spätere Wirkungsmessung sind Verantwortung und Termin festgelegt.",
+                "owner": "Product Owner / Team / Product Management",
+                "evidence": "Abschlussnachweis und terminierter Messauftrag"
+              }
+            ]
+          },
+          "commonDoR": [
+            {
+              "id": "dor-value",
+              "type": "DoR",
+              "description": "Nutzen, Zielgruppe und Umfang sind verstanden; der Bezug zum Produkt- oder Feature-Ziel ist geklärt.",
+              "owner": "Product Owner / Team",
+              "evidence": "Backlog-Eintrag mit Ziel, Nutzen und Abgrenzung"
+            },
+            {
+              "id": "dor-ac",
+              "type": "DoR",
+              "description": "Akzeptanzkriterien sind verständlich, überprüfbar und mit Product Owner und Team abgestimmt.",
+              "owner": "Product Owner / Team",
+              "evidence": "Vereinbarte AC mit Beispielen und Prüfansatz"
+            },
+            {
+              "id": "dor-small",
+              "type": "DoR",
+              "description": "Das Team hat den Aufwand eingeschätzt; Stories sind klein genug für eine Iteration. Grössere Features sind in umsetzbare Stories zerlegt.",
+              "owner": "Team",
+              "evidence": "Teameinschätzung und zugeschnittene Stories"
+            },
+            {
+              "id": "dor-dependencies",
+              "type": "DoR",
+              "description": "Abhängigkeiten, Architektur- und Qualitätsrisiken sind beurteilt; blockierende Fragen sind geklärt oder mit tragfähigem Vorgehen adressiert.",
+              "owner": "Team / Architektur / beteiligte LE",
+              "evidence": "Abhängigkeiten, Risikoeinschätzung und erforderliche Zusagen"
+            },
+            {
+              "id": "dor-capacity",
+              "type": "DoR",
+              "description": "Priorität, verantwortliche Rollen, benötigte Fähigkeiten und verfügbare Testmittel sind geklärt; das Team kann die Umsetzung beginnen.",
+              "owner": "Product Owner / Team",
+              "evidence": "Priorisiertes Backlog und abgestimmte Lieferbeiträge"
+            }
+          ],
+          "commonDoD": [
+            {
+              "id": "dod-acceptance",
+              "type": "DoD",
+              "description": "Die vereinbarten Akzeptanzkriterien sind erfüllt; der Product Owner hat das Ergebnis anhand der Nachweise akzeptiert.",
+              "owner": "Product Owner / Team",
+              "evidence": "Akzeptanznachweis am Backlog-Eintrag"
+            },
+            {
+              "id": "dod-integration",
+              "type": "DoD",
+              "description": "Änderungen sind geprüft, versioniert und in den gemeinsamen Stand integriert; ein reproduzierbares, auslieferbares Ergebnis liegt vor.",
+              "owner": "Team",
+              "evidence": "Review, erfolgreicher Build und versioniertes Artefakt"
+            },
+            {
+              "id": "dod-tests",
+              "type": "DoD",
+              "description": "Relevante automatisierte Tests und erforderliche ergänzende Prüfungen sind erfolgreich; es bestehen keine Fehler, die der vereinbarten DoD entgegenstehen.",
+              "owner": "Team",
+              "evidence": "Test- und Regressionsnachweise einschliesslich betroffener Schnittstellen"
+            },
+            {
+              "id": "dod-quality",
+              "type": "DoD",
+              "description": "Anwendbare Anforderungen an Security, Datenschutz, Barrierefreiheit, Performance und Resilienz sind nachgewiesen.",
+              "owner": "Team / zuständige Fachrollen",
+              "evidence": "Prüfresultate gemäss vereinbartem Schutz- und Qualitätsbedarf"
+            },
+            {
+              "id": "dod-docs",
+              "type": "DoD",
+              "description": "Betroffene Dokumentation und Änderungsinformationen sind aktuell; bei Daten- oder Schnittstellenänderungen sind Kompatibilität und Datenerhalt geprüft.",
+              "owner": "Team",
+              "evidence": "Aktuelle Dokumentation sowie erforderliche Migrations- und Kompatibilitätstests"
+            }
+          ],
+          "rules": {
+            "Funnel": {
+              "useDoD": false,
+              "criteria": [
+                {
+                  "id": "intake",
+                  "type": "Aufnahme",
+                  "description": "Bedarf, erwarteter Nutzen und Zuständigkeit für die Analyse sind geklärt.",
+                  "owner": "Product Management / Product Owner",
+                  "evidence": "Dokumentierter Bedarf mit Nutzen und zuständiger Person"
+                }
+              ]
+            },
+            "Analyzing": {
+              "useDoD": false,
+              "criteria": [
+                {
+                  "id": "ac-behavior",
+                  "type": "AC",
+                  "description": "Das erwartete Verhalten und Ergebnis aus Nutzersicht sind je Feature oder Story konkret beschrieben.",
+                  "owner": "Product Owner / Team",
+                  "evidence": "Konkrete Beispiele; bei Bedarf Gegeben–Wenn–Dann"
+                },
+                {
+                  "id": "ac-boundaries",
+                  "type": "AC",
+                  "description": "Relevante Fehlerfälle, Grenzwerte und Berechtigungen sind mit eindeutig erwartetem Verhalten beschrieben.",
+                  "owner": "Product Owner / Team",
+                  "evidence": "Positive, negative und Grenzfall-Szenarien"
+                },
+                {
+                  "id": "ac-quality",
+                  "type": "AC",
+                  "description": "Spezifische Qualitätsanforderungen sind mit messbaren Zielwerten und Prüfbedingungen festgelegt.",
+                  "owner": "Product Owner / Team / Fachrollen",
+                  "evidence": "Anwendbare Messwerte, etwa Antwortzeit oder Wiederanlaufziel"
+                },
+                {
+                  "id": "ac-proof",
+                  "type": "AC",
+                  "description": "Für jedes Akzeptanzkriterium ist festgelegt, wie und mit welchen Daten das Ergebnis überprüft oder demonstriert wird.",
+                  "owner": "Product Owner / Team",
+                  "evidence": "Zugeordnete Akzeptanztests und Demo-Szenarien"
+                },
+                {
+                  "id": "impact",
+                  "type": "Wirkung",
+                  "description": "Zielgrösse, Messverantwortung und Messzeitpunkt sind festgelegt.",
+                  "owner": "Product Management / Product Owner",
+                  "evidence": "Vereinbarte Wirkungshypothese und Messplan"
+                }
+              ]
+            },
+            "Backlog": {
+              "useDoD": false,
+              "criteria": [
+                {
+                  "id": "dor-value",
+                  "type": "DoR",
+                  "description": "Nutzen, Zielgruppe und Umfang sind verstanden; der Bezug zum Produkt- oder Feature-Ziel ist geklärt.",
+                  "owner": "Product Owner / Team",
+                  "evidence": "Backlog-Eintrag mit Ziel, Nutzen und Abgrenzung"
+                },
+                {
+                  "id": "dor-ac",
+                  "type": "DoR",
+                  "description": "Akzeptanzkriterien sind verständlich, überprüfbar und mit Product Owner und Team abgestimmt.",
+                  "owner": "Product Owner / Team",
+                  "evidence": "Vereinbarte AC mit Beispielen und Prüfansatz"
+                },
+                {
+                  "id": "dor-small",
+                  "type": "DoR",
+                  "description": "Das Team hat den Aufwand eingeschätzt; Stories sind klein genug für eine Iteration. Grössere Features sind in umsetzbare Stories zerlegt.",
+                  "owner": "Team",
+                  "evidence": "Teameinschätzung und zugeschnittene Stories"
+                },
+                {
+                  "id": "dor-dependencies",
+                  "type": "DoR",
+                  "description": "Abhängigkeiten, Architektur- und Qualitätsrisiken sind beurteilt; blockierende Fragen sind geklärt oder mit tragfähigem Vorgehen adressiert.",
+                  "owner": "Team / Architektur / beteiligte LE",
+                  "evidence": "Abhängigkeiten, Risikoeinschätzung und erforderliche Zusagen"
+                },
+                {
+                  "id": "dor-capacity",
+                  "type": "DoR",
+                  "description": "Priorität, verantwortliche Rollen, benötigte Fähigkeiten und verfügbare Testmittel sind geklärt; das Team kann die Umsetzung beginnen.",
+                  "owner": "Product Owner / Team",
+                  "evidence": "Priorisiertes Backlog und abgestimmte Lieferbeiträge"
+                }
+              ]
+            },
+            "Implementing": {
+              "useDoD": true,
+              "criteria": [
+                {
+                  "id": "flow",
+                  "type": "Flow-Steuerung",
+                  "description": "WIP begrenzen und Blockaden mit zuständiger Rolle und Eskalationsweg bearbeiten.",
+                  "owner": "Team",
+                  "evidence": "Vereinbartes WIP-Limit und Eskalationsweg"
+                }
+              ]
+            },
+            "Validating": {
+              "useDoD": true,
+              "criteria": [
+                {
+                  "id": "validate-ac",
+                  "type": "AC",
+                  "description": "Fachliche Akzeptanzkriterien am integrierten Ergebnis nachgewiesen.",
+                  "owner": "Product Owner / Team",
+                  "evidence": "Akzeptanz- und Integrationsnachweise"
+                }
+              ]
+            },
+            "Deploying & Releasing": {
+              "useDoD": false,
+              "criteria": [
+                {
+                  "id": "release",
+                  "type": "Release / Betrieb",
+                  "description": "Deployment, Monitoring, Support und Rollback vorbereitet; erforderliche Freigaben liegen vor.",
+                  "owner": "Release- und Betriebsverantwortliche",
+                  "evidence": "Release- und Betriebsbereitschaftsnachweis"
+                },
+                {
+                  "id": "handover",
+                  "type": "Schnittstelle",
+                  "description": "Lieferobjekt, empfangende Rolle, Übergabekriterien und Reaktionszeit sind vereinbart.",
+                  "owner": "Team / beteiligte Leistungserbringer",
+                  "evidence": "Schnittstellenvereinbarung und Übergabenachweis"
+                }
+              ]
+            },
+            "Done": {
+              "useDoD": true,
+              "criteria": [
+                {
+                  "id": "outcome",
+                  "type": "Wirkung",
+                  "description": "Wirkungsmessung nach Auslieferung zum vereinbarten Zeitpunkt durchführen; Done allein bestätigt keine Wirkung.",
+                  "owner": "Product Management / Product Owner",
+                  "evidence": "Messresultat oder terminierter Messauftrag"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "phaseGates": {
+        "Funnel": [
+          {
+            "id": "entry-0",
+            "type": "Eintritt",
+            "description": "Ein Anliegen mit betroffenen Nutzern und einer zuständigen Person liegt vor.",
+            "owner": "Product Management / Product Owner",
+            "evidence": "Bedarfseintrag mit Nutzern und zuständiger Person"
+          },
+          {
+            "id": "exit-0",
+            "type": "Übergang",
+            "description": "Bedarf und erwarteter Nutzen sind beschrieben; Analyseverantwortung, Priorität und notwendige Ansprechpartner sind geklärt.",
+            "owner": "Product Management / Product Owner",
+            "evidence": "Bedarfseintrag und abgestimmter Analyseauftrag"
+          }
+        ],
+        "Analyzing": [
+          {
+            "id": "entry-1",
+            "type": "Eintritt",
+            "description": "Der Bedarf ist für die Analyse priorisiert; die zuständigen Fach- und Technikrollen sind verfügbar.",
+            "owner": "Product Owner / Team / Architektur",
+            "evidence": "Priorisierter Analyseauftrag und benannte Fach- und Technikrollen"
+          },
+          {
+            "id": "exit-1",
+            "type": "Übergang",
+            "description": "Umfang und Lösungsansatz sind abgegrenzt; AC sind formuliert und wesentliche Risiken, Architekturfragen sowie Abhängigkeiten beurteilt.",
+            "owner": "Product Owner / Team / Architektur",
+            "evidence": "Analyseergebnis mit AC und Risikoeinschätzung"
+          }
+        ],
+        "Backlog": [
+          {
+            "id": "entry-2",
+            "type": "Eintritt",
+            "description": "Ein ausreichend analysiertes Feature mit Nutzen, Umfang und Abhängigkeiten liegt vor.",
+            "owner": "Product Owner / Team",
+            "evidence": "Analyseergebnis mit Nutzen, Umfang und Abhängigkeiten"
+          },
+          {
+            "id": "exit-2",
+            "type": "Übergang",
+            "description": "Die Arbeit ist priorisiert und erfüllt die vereinbarte Team-DoR; Stories sind ausreichend klein und erforderliche Lieferzusagen liegen vor.",
+            "owner": "Product Owner / Team",
+            "evidence": "Priorisiertes Backlog und Bereitschaftsentscheidung"
+          }
+        ],
+        "Implementing": [
+          {
+            "id": "entry-3",
+            "type": "Eintritt",
+            "description": "Das Team hat die Arbeit unter Beachtung seiner DoR und verfügbaren Kapazität zur Umsetzung ausgewählt.",
+            "owner": "Team",
+            "evidence": "Bereitschaftsentscheidung gemäss Team-DoR und verfügbare Kapazität"
+          },
+          {
+            "id": "exit-3",
+            "type": "Übergang",
+            "description": "Änderungen sind geprüft und integriert; Build und relevante frühe Tests sind erfolgreich. Das Ergebnis steht für die integrierte Validierung bereit.",
+            "owner": "Team",
+            "evidence": "Review-, Build- und Testnachweise"
+          }
+        ],
+        "Validating": [
+          {
+            "id": "entry-4",
+            "type": "Eintritt",
+            "description": "Ein integriertes, prüfbares Ergebnis sowie vereinbarte Testdaten und Prüfumgebung sind verfügbar.",
+            "owner": "Product Owner / Team / Fachrollen",
+            "evidence": "Integriertes Artefakt sowie verfügbare Testdaten und Prüfumgebung"
+          },
+          {
+            "id": "exit-4",
+            "type": "Übergang",
+            "description": "AC und relevante Qualitätsanforderungen sind nachgewiesen; Fehler sind nach vereinbarten Regeln behoben oder zulässig behandelt.",
+            "owner": "Product Owner / Team / Fachrollen",
+            "evidence": "Akzeptanz-, Integrations- und Qualitätsnachweise"
+          }
+        ],
+        "Deploying & Releasing": [
+          {
+            "id": "entry-5",
+            "type": "Eintritt",
+            "description": "Das validierte Ergebnis und die benötigten Release- und Betriebsinformationen liegen vor.",
+            "owner": "Release- und Betriebsverantwortliche / Team",
+            "evidence": "Validierungsnachweis und vorbereitete Release- und Betriebsinformationen"
+          },
+          {
+            "id": "exit-5",
+            "type": "Übergang",
+            "description": "Deployment und Rollback sind vorbereitet und erforderliche Prüfungen erfolgt; Monitoring, Support und notwendige Freigaben sind geklärt.",
+            "owner": "Release- und Betriebsverantwortliche / Team",
+            "evidence": "Release- und Betriebsbereitschaftsnachweis"
+          }
+        ],
+        "Done": [
+          {
+            "id": "entry-6",
+            "type": "Eintritt",
+            "description": "Die vereinbarte Team-DoD ist erfüllt; erforderliche Auslieferungs- und Übergabeschritte sind nachgewiesen.",
+            "owner": "Product Owner / Team / Product Management",
+            "evidence": "Erfüllte Team-DoD und Nachweise zur Auslieferung / Übergabe"
+          },
+          {
+            "id": "exit-6",
+            "type": "Abschluss",
+            "description": "Das Ergebnis ist abgeschlossen und akzeptiert; Dokumentation und Nachweise sind vollständig. Für die spätere Wirkungsmessung sind Verantwortung und Termin festgelegt.",
+            "owner": "Product Owner / Team / Product Management",
+            "evidence": "Abschlussnachweis und terminierter Messauftrag"
+          }
+        ]
+      },
+      "commonDoR": [
+        {
+          "id": "dor-value",
+          "type": "DoR",
+          "description": "Nutzen, Zielgruppe und Umfang sind verstanden; der Bezug zum Produkt- oder Feature-Ziel ist geklärt.",
+          "owner": "Product Owner / Team",
+          "evidence": "Backlog-Eintrag mit Ziel, Nutzen und Abgrenzung"
+        },
+        {
+          "id": "dor-ac",
+          "type": "DoR",
+          "description": "Akzeptanzkriterien sind verständlich, überprüfbar und mit Product Owner und Team abgestimmt.",
+          "owner": "Product Owner / Team",
+          "evidence": "Vereinbarte AC mit Beispielen und Prüfansatz"
+        },
+        {
+          "id": "dor-small",
+          "type": "DoR",
+          "description": "Das Team hat den Aufwand eingeschätzt; Stories sind klein genug für eine Iteration. Grössere Features sind in umsetzbare Stories zerlegt.",
+          "owner": "Team",
+          "evidence": "Teameinschätzung und zugeschnittene Stories"
+        },
+        {
+          "id": "dor-dependencies",
+          "type": "DoR",
+          "description": "Abhängigkeiten, Architektur- und Qualitätsrisiken sind beurteilt; blockierende Fragen sind geklärt oder mit tragfähigem Vorgehen adressiert.",
+          "owner": "Team / Architektur / beteiligte LE",
+          "evidence": "Abhängigkeiten, Risikoeinschätzung und erforderliche Zusagen"
+        },
+        {
+          "id": "dor-capacity",
+          "type": "DoR",
+          "description": "Priorität, verantwortliche Rollen, benötigte Fähigkeiten und verfügbare Testmittel sind geklärt; das Team kann die Umsetzung beginnen.",
+          "owner": "Product Owner / Team",
+          "evidence": "Priorisiertes Backlog und abgestimmte Lieferbeiträge"
+        }
+      ]
+    },
+    "agreementConfirmations": {},
+    "teamContracts": {
+      "load-team-001": {
+        "business": "PO 1",
+        "technical": "Tech Lead 1",
+        "operations": "Betrieb 1",
+        "release": "Release 1",
+        "escalation": "ART Sync"
+      },
+      "load-team-002": {
+        "business": "PO 2",
+        "technical": "Tech Lead 2",
+        "operations": "Betrieb 2",
+        "release": "Release 2",
+        "escalation": "ART Sync"
+      }
+    },
+    "navigationEpoch": "mx637d8r-tb3pd437d3",
+    "providerRecords": [
+      {
+        "id": "provider-ART",
+        "name": "ART",
+        "kind": "art"
+      },
+      {
+        "id": "provider-ISCeco",
+        "name": "ISCeco",
+        "kind": "isceco"
+      },
+      {
+        "id": "provider-BIT",
+        "name": "BIT",
+        "kind": "other"
+      }
+    ]
+  },
+  "organisations": {}
+}

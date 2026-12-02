@@ -10,4 +10,6 @@ Diese Dateien sind aktive Testabhängigkeiten der aktuellen Version, keine zusä
 | `import-compatibility.json` und zugehörige Provenienz | Bytegleich übernommene Importkonfiguration für Kompatibilität und reproduzierbare Lastdaten. |
 | `migration-criteria.json` | Aus den früheren Kriterienmodellen abgeleitete Datensätze, ein Teamprofil und eine historische Signatur als unabhängige Regressionseingaben. Herkunfts-Commit und Quellprüfsummen sind eingebettet. Alte HTML-Anwendungen werden dafür nicht geladen. |
 
+**Herkunft von `team-profile-rc7.json`** Die veröffentlichte RC7-App aus Commit `a22bb84` importierte zwei synthetische Teams und zwei Produkte aus `tests/helpers/generate-load-config.cjs` und exportierte sie als JSON im Format 5. Der RC8-Profiltest importiert diese Datei über die normale Dateiauswahl.
+
 Die Daten sind synthetisch. Die Referenzdatei und die Herkunft bestehender Fixtures dürfen nicht durch neu generierte aktuelle Daten ersetzt werden, nur um einen Test grün zu machen. Die früheren 18 Flow-Gruppen und 68 Randfälle bleiben mit diesen Eingaben erhalten.

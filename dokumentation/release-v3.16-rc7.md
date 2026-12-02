@@ -2,7 +2,7 @@
 
 Stand: 18.11.2026. RC7 führt die technische Überarbeitung der geprüften RC6 fort. Die fachlichen Regeln, Texte ausserhalb der Releaseangaben, Bedienabläufe und gespeicherten Nutzdaten bleiben erhalten. Die zusätzliche Erkennung von Platzhaltern wie «?» ist nicht Bestandteil dieses Releases.
 
-[RC7 als einzelne Offline-HTML-Datei](../dist/UTG-LE_Operating_Model_v3.16_RC7.html) · [Build und Prüfaufrufe](../README.md#entwicklung-und-prüfung).
+[RC7 als einzelne Offline-HTML-Datei](https://github.com/stefanmauron/art-le-konfigurator/blob/a22bb84dc885b4b3a74d5927c12983bb949caab1/dist/UTG-LE_Operating_Model_v3.16_RC7.html) · [Build und Prüfaufrufe](../README.md#entwicklung-und-prüfung).
 
 ## Änderungen
 

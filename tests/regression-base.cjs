@@ -1548,24 +1548,26 @@ test("about dialog opens and closes in all five register contexts including Esca
   assert.equal(trigger.attrs["aria-haspopup"], "dialog");
   assert.ok(
     dialog.innerHTML.includes(
-      process.env.UTG_EXPECT_STAGE === "RC7"
-        ? "v3.16 (RC7) – Technische Überarbeitung"
-        : process.env.UTG_EXPECT_STAGE === "RC6"
-          ? "v3.16 (RC6) – Leistungsbeiträge je Tätigkeit"
-          : process.env.UTG_EXPECT_STAGE === "RC5"
-            ? "v3.16 (RC5) – Operating Model als JPEG"
-            : process.env.UTG_EXPECT_STAGE === "RC4"
-              ? "v3.16 (RC4) – Tätigkeiten sortieren"
-              : process.env.UTG_EXPECT_STAGE === "RC3"
-                ? "v3.16 (RC3) – Technische Überarbeitung"
-                : process.env.UTG_EXPECT_STAGE === "RC2"
-                  ? "v3.16 · RC2 – Verbesserungen gegenüber v3.15"
-                  : "v3.15.5 · 6. November 2026",
+      process.env.UTG_EXPECT_STAGE === "RC8"
+        ? "v3.16 (RC8) – Mission und Ziele pro Team"
+        : process.env.UTG_EXPECT_STAGE === "RC7"
+          ? "v3.16 (RC7) – Technische Überarbeitung"
+          : process.env.UTG_EXPECT_STAGE === "RC6"
+            ? "v3.16 (RC6) – Leistungsbeiträge je Tätigkeit"
+            : process.env.UTG_EXPECT_STAGE === "RC5"
+              ? "v3.16 (RC5) – Operating Model als JPEG"
+              : process.env.UTG_EXPECT_STAGE === "RC4"
+                ? "v3.16 (RC4) – Tätigkeiten sortieren"
+                : process.env.UTG_EXPECT_STAGE === "RC3"
+                  ? "v3.16 (RC3) – Technische Überarbeitung"
+                  : process.env.UTG_EXPECT_STAGE === "RC2"
+                    ? "v3.16 · RC2 – Verbesserungen gegenüber v3.15"
+                    : "v3.15.5 · 6. November 2026",
     ),
   );
   assert.ok(
     dialog.innerHTML.includes(
-      ["RC7", "RC6", "RC5", "RC4", "RC3", "RC2"].includes(
+      ["RC8", "RC7", "RC6", "RC5", "RC4", "RC3", "RC2"].includes(
         process.env.UTG_EXPECT_STAGE,
       )
         ? "Zusammenarbeit klären. Gemeinsam liefern."
@@ -2933,6 +2935,11 @@ test("real team editor keeps its draft on failure and retry creates exactly one 
   Object.assign(x.ctx, {
     drawer: { close() {} },
     form,
+    mission: { value: "Mandat für das neue Team" },
+    initialMission: "",
+    readGoals: () => ["Zweites Ziel", "Erstes Ziel"],
+    initialGoals: "[]",
+    itemAtOpen: null,
     isTeam: true,
     id: undefined,
     V2,
@@ -2970,7 +2977,12 @@ test("real team editor keeps its draft on failure and retry creates exactly one 
   form.onsubmit({ preventDefault() {} });
   assert.equal(reloaded, 1);
   assert.equal(JSON.parse(x.store.get(V2)).teams.length, 1);
-  assert.equal(JSON.parse(x.store.get(V2)).teams[0].name, "Neues Team");
+  const team = JSON.parse(x.store.get(V2)).teams[0];
+  assert.equal(team.name, "Neues Team");
+  if (process.env.UTG_EXPECT_STAGE === "RC8") {
+    assert.equal(team.mission, "Mandat für das neue Team");
+    assert.deepEqual(team.goals, ["Zweites Ziel", "Erstes Ziel"]);
+  }
 });
 test("real team deletion rolls back every store on failure and succeeds on retry", () => {
   const v2 = {
@@ -3531,19 +3543,21 @@ test("storage status retains early failures and successful retry clears them", (
   assert.ok(html.includes("Hinterlegte Geltungsbeschreibung"));
   assert.ok(
     html.includes(
-      process.env.UTG_EXPECT_STAGE === "RC7"
-        ? "v3.16 (RC7) – Technische Überarbeitung"
-        : process.env.UTG_EXPECT_STAGE === "RC6"
-          ? "v3.16 (RC6) – Leistungsbeiträge je Tätigkeit"
-          : process.env.UTG_EXPECT_STAGE === "RC5"
-            ? "v3.16 (RC5) – Operating Model als JPEG"
-            : process.env.UTG_EXPECT_STAGE === "RC4"
-              ? "v3.16 (RC4) – Tätigkeiten sortieren"
-              : process.env.UTG_EXPECT_STAGE === "RC3"
-                ? "v3.16 (RC3) – Technische Überarbeitung"
-                : process.env.UTG_EXPECT_STAGE === "RC2"
-                  ? "v3.16 · RC2 – Verbesserungen gegenüber v3.15"
-                  : "v3.15.5 · 6. November 2026",
+      process.env.UTG_EXPECT_STAGE === "RC8"
+        ? "v3.16 (RC8) – Mission und Ziele pro Team"
+        : process.env.UTG_EXPECT_STAGE === "RC7"
+          ? "v3.16 (RC7) – Technische Überarbeitung"
+          : process.env.UTG_EXPECT_STAGE === "RC6"
+            ? "v3.16 (RC6) – Leistungsbeiträge je Tätigkeit"
+            : process.env.UTG_EXPECT_STAGE === "RC5"
+              ? "v3.16 (RC5) – Operating Model als JPEG"
+              : process.env.UTG_EXPECT_STAGE === "RC4"
+                ? "v3.16 (RC4) – Tätigkeiten sortieren"
+                : process.env.UTG_EXPECT_STAGE === "RC3"
+                  ? "v3.16 (RC3) – Technische Überarbeitung"
+                  : process.env.UTG_EXPECT_STAGE === "RC2"
+                    ? "v3.16 · RC2 – Verbesserungen gegenüber v3.15"
+                    : "v3.15.5 · 6. November 2026",
     ),
   );
 });
