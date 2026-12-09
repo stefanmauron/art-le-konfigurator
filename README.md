@@ -16,9 +16,9 @@ RC8 verwendet den eigenen lokalen Speichernamensraum `utg-le-rc8:`. Der Import u
 
 ## Zwei Arbeitsstände zusammenführen
 
-**[Zusammenführungswerkzeug v1.2.0 herunterladen](https://github.com/stefanmauron/art-le-konfigurator/raw/refs/heads/main/dist/UTG-LE_Konfiguration_zusammenfuehren_v1.2.0.html)** · [Bedienung und Regeln](merge-tool/README.md)
+**[Zusammenführungswerkzeug v1.3.0 herunterladen](https://github.com/stefanmauron/art-le-konfigurator/raw/refs/heads/main/dist/UTG-LE_Konfiguration_zusammenfuehren_v1.3.0.html)** · [Bedienung und Regeln](merge-tool/README.md)
 
-Das Werkzeug führt zwei JSON-Exporte ab v3.16 RC3 zusammen, einschliesslich RC6 und RC7 mit Mehrfachbeiträgen. Version 1.2.0 weist Exporte mit den neuen RC8-Profilfeldern zurück. Bei unterschiedlichen Inhalten entscheidet die nutzende Person, welchen Stand sie übernimmt. Der Download der Importdatei wird erst nach ausdrücklicher Bestätigung erkannter Inhaltsrückgänge freigegeben.
+Das Werkzeug führt zwei kompatible JSON-Exporte von v3.16 RC3 bis RC8 zusammen. Es übernimmt Mehrfachbeiträge sowie Mission und Zielreihenfolge des gewählten Teamstands. Unterschiede verlangen eine Auswahl. Wenn dadurch Inhalte entfallen, wird die Importdatei erst nach ausdrücklicher Bestätigung zum Download freigegeben. [Archivierte v1.2.0](dist/UTG-LE_Konfiguration_zusammenfuehren_v1.2.0.html)
 
 ## Entwicklung und Prüfung
 

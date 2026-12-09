@@ -17,6 +17,7 @@ for (const args of [
     "merge-tool/tests/merge.test.mjs",
     "merge-tool/tests/extended.test.mjs",
     "merge-tool/tests/contributions.test.mjs",
+    "merge-tool/tests/team-profiles.test.mjs",
   ],
 ]) {
   const r = spawnSync(process.execPath, args, { cwd, stdio: "inherit" });

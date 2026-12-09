@@ -154,7 +154,7 @@ function render() {
         c.kind === "name"
           ? "Beide Objekte bleiben getrennt. Für den Import braucht das Objekt aus B einen eindeutigen Namen."
           : c.kind === "teams"
-            ? "Die Auswahl umfasst das gesamte Team mit Leistungsmatrix, Kriterien und Vereinbarungen."
+            ? "Die Auswahl umfasst das gesamte Team mit Mission, Zielen, Leistungsmatrix, Kriterien und Vereinbarungen."
             : "Die gewählte Fassung gilt auch für bestehende Verwendungen dieses Inhalts.",
       ),
     );

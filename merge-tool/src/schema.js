@@ -93,7 +93,11 @@ export function validate(bundle) {
       "Nur das aktuelle Team-Flow-Schema seven-states-v1 mit Kriterienversion 1 ist verlustfrei unterstützt.",
     );
   for (const t of bundle.v2.teams) {
-    keys(t, "id name description assignments productIds", "Team " + t.id);
+    keys(
+      t,
+      "id name description assignments productIds mission goals",
+      "Team " + t.id,
+    );
     if (
       !Array.isArray(t.productIds) ||
       !object(t.assignments) ||

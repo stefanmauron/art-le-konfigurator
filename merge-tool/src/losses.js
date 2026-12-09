@@ -27,6 +27,8 @@ const labels = {
   release: "Releaseentscheid",
   escalation: "Eskalation",
   description: "Beschreibung",
+  mission: "Teammission",
+  goals: "Teamziele",
   owner: "Verantwortliche Rolle",
   evidence: "Nachweis",
   contributors: "Mitwirkende",
@@ -79,7 +81,11 @@ function entryProjection(entry, bundle) {
   );
 }
 function compareValues(before, after, path, items, label = path) {
-  if (equal(before, after) || !meaningful(before)) return;
+  const isTeamProfile = path === "team.mission" || path === "team.goals";
+  const hasContent = isTeamProfile
+    ? (value) => [value].flat().some((text) => !!text?.trim())
+    : meaningful;
+  if (equal(before, after) || !hasContent(before)) return;
   const add = (kind, message, value = before) =>
     items.push({
       path,
@@ -107,7 +113,7 @@ function compareValues(before, after, path, items, label = path) {
         );
     return;
   }
-  if (!meaningful(after)) {
+  if (!hasContent(after)) {
     add("cleared", label + " entfällt oder wird geleert");
     return;
   }
@@ -116,12 +122,16 @@ function compareValues(before, after, path, items, label = path) {
       add("removed", label + " wird durch eine andere Struktur ersetzt");
       return;
     }
+    const remaining = [...after];
     for (const [i, item] of before.entries()) {
-      const id = identity(item),
-        next =
-          id === undefined
-            ? after.find((x) => equal(item, x))
-            : after.find((x) => identity(x) === id);
+      if (isTeamProfile && !hasContent(item)) continue;
+      const id = identity(item);
+      const match = remaining.findIndex((candidate) =>
+        id === undefined ? equal(item, candidate) : identity(candidate) === id,
+      );
+      const next = remaining[match];
+      // Repeated goals are separate list items; each can match only once.
+      if (isTeamProfile && match >= 0) remaining.splice(match, 1);
       const itemLabel = item?.name || item?.description || id || String(item);
       if (next === undefined)
         items.push({
